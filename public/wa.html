@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Conectando por WhatsApp...</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #0F1016;
+      color: #F3F4F6;
+      font-family: Arial, Helvetica, sans-serif;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .card {
+      max-width: 380px;
+      width: 100%;
+      background: #1B1C22;
+      border-top: 4px solid #8B5CF6;
+      border-radius: 12px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    .logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 6px; font-size: 20px; }
+    p { margin: 0 0 22px; font-size: 14px; color: #9CA3AF; line-height: 1.5; }
+    .btn {
+      display: inline-block;
+      background-color: #25D366;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 15px;
+      padding: 12px 22px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <img class="logo" id="logo" src="/icons/social/logo-destec.png" alt="Logo">
+    <h1 id="titulo">Des-Tec</h1>
+    <p>Abriendo tu chat de WhatsApp... Si no se abre automáticamente, toca el botón:</p>
+    <a class="btn" id="btnWa" href="https://wa.me/573192078407" rel="noopener noreferrer">Abrir WhatsApp ahora</a>
+  </div>
+
+  <script>
+    (function () {
+      var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyI50QiEiFd5dl5tbI6aH9XdocCklJnmmblgulvZeQprf4RlmRVbILLvu7rF750tNhLAg/exec';
+      var TELEFONO = '573192078407';
+
+      var params = new URLSearchParams(window.location.search);
+      var fila = parseInt(params.get('fila'), 10) || 0;
+      var esNexPH = (params.get('marca') || '').toLowerCase() === 'nexph';
+      var msg = (params.get('msg') || '').trim().substring(0, 350);
+
+      if (esNexPH) {
+        document.body.style.backgroundColor = '#141416';
+        document.getElementById('card').style.borderTopColor = '#D4AF37';
+        document.getElementById('logo').src = '/icons/social/logo-nexph.png';
+        document.getElementById('titulo').innerHTML = '<span style="color:#D1D5DB">Nex</span><span style="color:#D4AF37">PH</span>';
+        if (!msg) msg = 'Hola, recibí su correo sobre NexPH y me gustaría recibir más información.';
+      } else {
+        document.getElementById('titulo').innerHTML = '<span style="color:#D1D5DB">DES-</span><span style="color:#8B5CF6">TEC</span>';
+        if (!msg) msg = 'Hola, recibí su correo de Des-Tec y me gustaría recibir más información.';
+      }
+
+      var urlWhatsApp = 'https://wa.me/' + TELEFONO + '?text=' + encodeURIComponent(msg);
+      document.getElementById('btnWa').href = urlWhatsApp;
+
+      // Registra el clic en el CRM en segundo plano sin bloquear la redirección
+      if (fila >= 2) {
+        try {
+          fetch(APPS_SCRIPT_URL + '?fila=' + encodeURIComponent(fila), {
+            method: 'GET',
+            mode: 'no-cors',
+            keepalive: true
+          });
+        } catch (e) {}
+      }
+
+      // Redirige directo a WhatsApp en el documento principal
+      setTimeout(function () {
+        window.location.replace(urlWhatsApp);
+      }, 250);
+    })();
+  </script>
+</body>
+</html>
