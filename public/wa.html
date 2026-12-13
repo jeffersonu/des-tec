@@ -77,8 +77,12 @@
         if (!msg) msg = 'Hola, recibí su correo de Des-Tec y me gustaría recibir más información.';
       }
 
-      var urlWhatsApp = 'https://wa.me/' + TELEFONO + '?text=' + encodeURIComponent(msg);
-      document.getElementById('btnWa').href = urlWhatsApp;
+      var textoCodificado = encodeURIComponent(msg);
+      var urlWaMe = 'https://wa.me/' + TELEFONO + '?text=' + textoCodificado;
+      var urlAppScheme = 'whatsapp://send?phone=' + TELEFONO + '&text=' + textoCodificado;
+
+      // El botón de respaldo siempre apunta al enlace web oficial wa.me
+      document.getElementById('btnWa').href = urlWaMe;
 
       // Registra el clic en el CRM en segundo plano sin bloquear la redirección
       if (fila >= 2) {
@@ -91,9 +95,46 @@
         } catch (e) {}
       }
 
-      // Redirige directo a WhatsApp en el documento principal
+      var esMovil = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+
+      // Espera breve para permitir que salga la petición keepalive antes de redirigir
       setTimeout(function () {
-        window.location.replace(urlWhatsApp);
+        if (esMovil) {
+          var cancelado = false;
+          var fallbackTimer = null;
+
+          // Si la app nativa de WhatsApp se abre, el navegador pasa a segundo plano y se cancela el respaldo
+          var cancelarFallback = function () {
+            cancelado = true;
+            if (fallbackTimer) {
+              clearTimeout(fallbackTimer);
+              fallbackTimer = null;
+            }
+          };
+
+          document.addEventListener('visibilitychange', function () {
+            if (document.hidden) cancelarFallback();
+          });
+          window.addEventListener('pagehide', cancelarFallback);
+          window.addEventListener('blur', cancelarFallback);
+
+          // Si tras ~900 ms seguimos en la página (esquema bloqueado o app no instalada), usa wa.me
+          fallbackTimer = setTimeout(function () {
+            if (!cancelado && !document.hidden) {
+              window.location.replace(urlWaMe);
+            }
+          }, 900);
+
+          try {
+            window.location.href = urlAppScheme;
+          } catch (e) {
+            cancelarFallback();
+            window.location.replace(urlWaMe);
+          }
+        } else {
+          // En escritorio redirige directamente a wa.me
+          window.location.replace(urlWaMe);
+        }
       }, 250);
     })();
   </script>
