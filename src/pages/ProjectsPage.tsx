@@ -1,17 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { 
-  Globe, 
-  Bot, 
-  BarChart3, 
-  ArrowUpRight, 
-  ArrowRight
-} from 'lucide-react';
+import { Play, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { AppConfig, PortfolioProject } from '../types';
 import { defaultProjects } from '../data';
 import { getProjectsSlides } from '../data/carouselData';
 import SeoHead from '../components/ui/SeoHead';
-import Magnetic from '../components/ui/Magnetic';
 import PageHeroCarousel from '../components/ui/PageHeroCarousel';
 import Contact from '../components/sections/Contact';
 
@@ -20,108 +13,70 @@ interface ProjectsPageProps {
   onSelectProject: (project: PortfolioProject) => void;
 }
 
+type CategoryFilter = 'all' | 'web' | 'automation' | 'crm';
+
 export default function ProjectsPage({ config, onSelectProject }: ProjectsPageProps) {
+  const [activeFilter, setActiveFilter] = useState<CategoryFilter>('all');
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+
   const scrollToContact = () => {
     const el = document.getElementById('contacto');
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  // Group projects by category
-  const webProjects = defaultProjects.filter(p => p.routeCategory?.includes('web'));
-  const automationProjects = defaultProjects.filter(p => p.routeCategory?.includes('automation'));
-  const crmProjects = defaultProjects.filter(p => p.routeCategory?.includes('crm'));
+  const handleImageError = (id: string) => {
+    setFailedImages((prev) => ({ ...prev, [id]: true }));
+  };
 
-  const categories = [
-    {
-      id: 'sec-web',
-      filterKey: 'web' as const,
-      title: 'Desarrollo Web & Aplicaciones SaaS',
-      subtitle: 'Plataformas web ultra-rápidas, portales corporativos y presupuestadores interactivos.',
-      badge: 'Categoría 01',
-      icon: Globe,
-      themeColor: 'sky',
-      accentGradient: 'from-sky-500 via-blue-500 to-indigo-500',
-      badgeBg: 'bg-sky-500/10 text-sky-400 border-sky-500/20',
-      cardHoverBorder: 'hover:border-sky-500/50 hover:shadow-sky-500/10',
-      projects: webProjects
-    },
-    {
-      id: 'sec-automation',
-      filterKey: 'automation' as const,
-      title: 'Automatizaciones & Chatbots de WhatsApp',
-      subtitle: 'Workflows en n8n, asistentes con Inteligencia Artificial e integración de procesos 24/7.',
-      badge: 'Categoría 02',
-      icon: Bot,
-      themeColor: 'emerald',
-      accentGradient: 'from-emerald-500 via-teal-500 to-green-500',
-      badgeBg: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
-      cardHoverBorder: 'hover:border-emerald-500/50 hover:shadow-emerald-500/10',
-      projects: automationProjects
-    },
-    {
-      id: 'sec-crm',
-      filterKey: 'crm' as const,
-      title: 'Sistemas CRM & Paneles de Control Comercial',
-      subtitle: 'Pipelines Kanban de ventas, cotizadores inteligentes en tiempo real y trazabilidad operativa.',
-      badge: 'Categoría 03',
-      icon: BarChart3,
-      themeColor: 'amber',
-      accentGradient: 'from-amber-500 via-orange-500 to-amber-600',
-      badgeBg: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
-      cardHoverBorder: 'hover:border-amber-500/50 hover:shadow-amber-500/10',
-      projects: crmProjects
-    }
+  const filterTabs: { id: CategoryFilter; label: string }[] = [
+    { id: 'all', label: `Todos los proyectos (${defaultProjects.length})` },
+    { id: 'web', label: 'Web & SaaS' },
+    { id: 'automation', label: 'Automatizaciones' },
+    { id: 'crm', label: 'Sistemas CRM' }
   ];
+
+  // Filtrado limpio sin duplicación de tarjetas
+  const filteredProjects =
+    activeFilter === 'all'
+      ? defaultProjects
+      : defaultProjects.filter((p) => p.routeCategory?.includes(activeFilter));
+
+  const flagshipProject = filteredProjects.find((p) => p.isFlagship);
+  const regularProjects = filteredProjects.filter((p) => !p.isFlagship);
 
   return (
     <div className="pb-12 text-slate-100">
       <SeoHead
-        title="Portafolio de Proyectos & Casos de Éxito | Des-Tec"
-        description="Explora los proyectos de software desarrollados por Des-Tec: plataformas web en React, flujos automatizados con n8n, chatbots empresariales de WhatsApp y sistemas CRM."
+        title="Portafolio Real de Proyectos — NexPH, CRM y Software a Medida | Des-Tec"
+        description="Conoce los proyectos reales desarrollados por Des-Tec: NexPH (SaaS de propiedad horizontal con pagos PSE, Nequi, Daviplata y Bre-B), CRM de prospección con WhatsApp, RemodelacionesYa, CargoFlow y Restaurant POS."
         canonicalPath="/proyectos"
         keywords={[
-          'portafolio desarrollo web',
-          'casos de exito software colombia',
-          'demos de software interactivas',
-          'proyectos n8n automatizacion',
-          'ejemplos crm empresarial',
-          'chatbots whatsapp casos reales',
-          'desarrollo saas proyectos',
-          'Des-Tec portafolio'
+          'NexPH propiedad horizontal colombia',
+          'portafolio desarrollo web colombia',
+          'casos de exito software bogota',
+          'crm prospeccion whatsapp brevo',
+          'desarrollo saas a medida colombia',
+          'Des-Tec portafolio real'
         ]}
         schemaJson={{
           '@context': 'https://schema.org',
           '@type': 'CollectionPage',
-          name: 'Portafolio de Proyectos - Des-Tec',
-          description: 'Catálogo de proyectos reales y demos interactivas de software, automatizaciones n8n y sistemas CRM.',
+          name: 'Portafolio de Proyectos Reales - Des-Tec',
+          description: 'Proyectos reales y demos interactivas desarrolladas por Des-Tec, incluyendo NexPH y sistemas CRM/Web a medida.',
           url: 'https://des-tec.co/proyectos',
           mainEntity: {
             '@type': 'ItemList',
-            itemListElement: [
-              {
-                '@type': 'ListItem',
-                position: 1,
-                name: 'Proyectos de Desarrollo Web & SaaS',
-                description: 'Plataformas web reactivas, dashboards interactivos y tiendas e-commerce.'
-              },
-              {
-                '@type': 'ListItem',
-                position: 2,
-                name: 'Proyectos de Automatización con n8n & IA',
-                description: 'Bots de WhatsApp Business API, agentes IA y sincronización de datos.'
-              },
-              {
-                '@type': 'ListItem',
-                position: 3,
-                name: 'Proyectos de Sistemas CRM A Medida',
-                description: 'CRM logístico, cotizadores de carga en tiempo real y embudos de ventas.'
-              }
-            ]
+            itemListElement: defaultProjects.map((proj, idx) => ({
+              '@type': 'ListItem',
+              position: idx + 1,
+              name: proj.title,
+              description: proj.subtitle
+            }))
           }
         }}
       />
 
-      {/* HERO SECTION - PAGE HERO CAROUSEL (15s) */}
+      {/* HERO SECTION */}
       <section className="relative w-full overflow-hidden">
         <PageHeroCarousel
           slides={getProjectsSlides(scrollToContact)}
@@ -129,163 +84,255 @@ export default function ProjectsPage({ config, onSelectProject }: ProjectsPagePr
         />
       </section>
 
-      {/* 3 CATEGORY SECTIONS WITH PRESENTATION CARDS */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 space-y-20 sm:space-y-28">
-        {categories.map((cat) => {
-          const IconComponent = cat.icon;
+      {/* CATÁLOGO DE PROYECTOS REALES */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 space-y-12">
+        {/* Encabezado y controles de filtro */}
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+          <div className="max-w-2xl space-y-2.5">
+            <p className="text-xs font-semibold tracking-wide text-purple-700">
+              Catálogo verificado · Demos interactivas sin plantillas
+            </p>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-black text-slate-900 tracking-tight [text-wrap:balance]">
+              Software real diseñado para operar negocios
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Cada proyecto cuenta con ficha ejecutiva (reto, arquitectura e impacto) y un entorno interactivo para evaluar la calidad de ingeniería de Des-Tec en vivo.
+            </p>
+          </div>
 
-          return (
-            <section
-              key={cat.id}
-              id={cat.id}
-              className="scroll-mt-28 space-y-8"
-            >
-              {/* CATEGORY PRESENTATION HEADER BAR */}
-              <div className="relative p-6 sm:p-8 rounded-2xl bg-slate-900/90 border border-white/10 backdrop-blur-xl overflow-hidden shadow-xl">
-                <div className={`absolute top-0 left-0 w-2 h-full bg-gradient-to-b ${cat.accentGradient}`} />
-                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                  <div className="space-y-2">
-                    <div className="flex items-center space-x-3">
-                      <span className={`px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider border ${cat.badgeBg}`}>
-                        {cat.badge}
-                      </span>
-                      <span className="text-xs font-mono text-slate-400">
-                        {cat.projects.length} Proyectos Destacados
-                      </span>
-                    </div>
+          {/* Filtro segmentado funcional */}
+          <div
+            role="tablist"
+            aria-label="Filtrar proyectos por categoría"
+            className="inline-flex flex-wrap items-center gap-1 p-1.5 rounded-xl bg-slate-900 border border-slate-800 self-start lg:self-end"
+          >
+            {filterTabs.map((tab) => {
+              const isActive = activeFilter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveFilter(tab.id)}
+                  className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                    isActive
+                      ? 'bg-purple-600 text-white'
+                      : 'text-slate-300 hover:text-white'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
-                    <div className="flex items-center space-x-3">
-                      <div className={`w-10 h-10 rounded-xl bg-slate-800/80 border border-white/10 flex items-center justify-center`}>
-                        <IconComponent className="w-5 h-5 text-white" />
+        {/* FICHA COMPLETA PROTAGONISTA: NEXPH */}
+        {flagshipProject && (
+          <motion.section
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className="rounded-3xl bg-[#141416] border border-[#D4AF37]/35 overflow-hidden shadow-2xl"
+          >
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+              <div className="lg:col-span-5 relative min-h-[300px] bg-[#0F1014] overflow-hidden">
+                {!failedImages[flagshipProject.id] && flagshipProject.mockupUrl ? (
+                  <img
+                    src={flagshipProject.mockupUrl}
+                    alt={`${flagshipProject.title} — ${flagshipProject.subtitle}`}
+                    onError={() => handleImageError(flagshipProject.id)}
+                    className="w-full h-full object-cover object-center"
+                    referrerPolicy="no-referrer"
+                  />
+                ) : (
+                  <div className="w-full h-full flex flex-col items-center justify-center p-8 bg-[#1B1C22]">
+                    <span className="font-display text-3xl font-black text-[#D4AF37]">{flagshipProject.title}</span>
+                  </div>
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#141416] via-[#141416]/35 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#141416]" />
+
+                {flagshipProject.brandLogo && (
+                  <div className="absolute bottom-5 left-5 flex items-center space-x-3 bg-[#141416]/90 backdrop-blur-md border border-[#D4AF37]/35 rounded-xl px-3.5 py-2.5">
+                    <img
+                      src={flagshipProject.brandLogo}
+                      alt="Logo NexPH"
+                      className="w-10 h-10 rounded-lg object-cover shrink-0"
+                      referrerPolicy="no-referrer"
+                    />
+                    <div>
+                      <div className="text-base font-display font-black leading-none">
+                        <span className="text-slate-200">Nex</span>
+                        <span className="text-[#D4AF37]">PH</span>
                       </div>
-                      <h2 className="text-2xl sm:text-3xl font-display font-black text-white tracking-tight">
-                        {cat.title}
-                      </h2>
+                      <div className="text-[11px] text-slate-300 mt-1">
+                        SaaS Propiedad Horizontal · Colombia
+                      </div>
                     </div>
+                  </div>
+                )}
+              </div>
 
-                    <p className="text-sm text-slate-300 font-sans max-w-2xl">
-                      {cat.subtitle}
+              <div className="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-between space-y-6">
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium">
+                    <span className="text-[#F3D37A]">Proyecto Insignia</span>
+                    <span aria-hidden="true" className="text-slate-500">·</span>
+                    <span className="text-slate-300">{flagshipProject.clientIndustry}</span>
+                    <span aria-hidden="true" className="text-slate-500">·</span>
+                    <span className="text-emerald-400">{flagshipProject.statusLabel}</span>
+                  </div>
+
+                  <div>
+                    <h2 className="text-2xl sm:text-3xl font-display font-black text-white tracking-tight">
+                      {flagshipProject.title} — {flagshipProject.subtitle}
+                    </h2>
+                    <p className="text-sm text-slate-300 leading-relaxed mt-2.5">
+                      {flagshipProject.description}
                     </p>
                   </div>
 
-                  <Magnetic>
-                    <button
-                      onClick={scrollToContact}
-                      className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold text-white transition-all cursor-pointer shrink-0"
-                    >
-                      <span>Solicitar Proyecto Similar</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
-                  </Magnetic>
+                  {/* Ficha ejecutiva: Reto / Arquitectura / Impacto */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-white/10 text-xs">
+                    <div className="space-y-1">
+                      <div className="font-semibold text-slate-400">Reto</div>
+                      <p className="text-slate-300 leading-relaxed">{flagshipProject.problem}</p>
+                    </div>
+                    <div className="space-y-1">
+                      <div className="font-semibold text-[#F3D37A]">Arquitectura</div>
+                      <p className="text-slate-300 leading-relaxed">{flagshipProject.solution}</p>
+                    </div>
+                    <div className="space-y-1">
+                      <div className="font-semibold text-emerald-400">Impacto</div>
+                      <p className="text-slate-300 leading-relaxed">{flagshipProject.impact}</p>
+                    </div>
+                  </div>
+
+                  <div className="text-xs font-mono text-slate-400 pt-2">
+                    {flagshipProject.tags.join(' · ')}
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-white/10">
+                  <button
+                    type="button"
+                    onClick={() => onSelectProject(flagshipProject)}
+                    className="inline-flex items-center space-x-2 px-5 py-3 rounded-xl bg-[#D4AF37] hover:bg-[#c5a02e] text-slate-950 font-bold text-xs sm:text-sm transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    <Play className="w-4 h-4 fill-current" />
+                    <span>Probar Demo Interactiva de NexPH</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={scrollToContact}
+                    className="inline-flex items-center space-x-1.5 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    <span>Solicitar plataforma similar</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
                 </div>
               </div>
+            </div>
+          </motion.section>
+        )}
 
-              {/* 3 PRESENTATION CARDS GRID FOR THIS CATEGORY */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 justify-center items-stretch">
-                {cat.projects.map((proj) => (
-                  <motion.div
-                    key={proj.id}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5 }}
-                    className={`group relative bg-slate-900/80 border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 flex flex-col justify-between shadow-xl ${cat.cardHoverBorder} hover:-translate-y-1.5 h-full`}
-                  >
-                    {/* CARD TOP: IMAGE MOCKUP & BADGES */}
+        {/* CUADRÍCULA DE FICHAS COMPLETAS PARA LOS DEMÁS SISTEMAS */}
+        {regularProjects.length > 0 && (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+            {regularProjects.map((proj, idx) => (
+              <motion.article
+                key={proj.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
+                className="group bg-slate-900 border border-white/10 rounded-2xl overflow-hidden flex flex-col justify-between shadow-xl hover:border-purple-400/40 transition-colors"
+              >
+                <div>
+                  <div className="relative h-56 w-full overflow-hidden bg-slate-950">
+                    {!failedImages[proj.id] && proj.mockupUrl ? (
+                      <img
+                        src={proj.mockupUrl}
+                        alt={proj.title}
+                        onError={() => handleImageError(proj.id)}
+                        className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                        referrerPolicy="no-referrer"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex flex-col items-center justify-center p-6 bg-slate-900 text-center">
+                        <span className="font-display text-xl font-bold text-white">{proj.title}</span>
+                        <span className="text-xs text-slate-400 mt-1">{proj.category}</span>
+                      </div>
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/35 to-transparent" />
+                  </div>
+
+                  <div className="p-6 sm:p-7 space-y-4">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-400">
+                      <span className="text-cyan-300 font-medium">{proj.clientIndustry}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{proj.statusLabel || 'Demo Interactiva'}</span>
+                    </div>
+
                     <div>
-                      <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-slate-950">
-                        {/* Background Mockup Image */}
-                        <img
-                          src={proj.mockupUrl || proj.featuredImage}
-                          alt={proj.title}
-                          className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                          referrerPolicy="no-referrer"
-                        />
-
-                        {/* Dark Gradient Overlay for legibility */}
-                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
-
-                        {/* Top Badges */}
-                        <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-10">
-                          <span className="px-2.5 py-1 rounded-md bg-slate-950/85 backdrop-blur-md text-[10px] font-mono font-bold text-cyan-300 border border-cyan-500/30">
-                            {proj.clientIndustry || proj.category}
-                          </span>
-
-                          {proj.isIntegrated !== false ? (
-                            <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-md bg-emerald-500/20 text-[9px] font-mono font-bold text-emerald-300 border border-emerald-500/30">
-                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
-                              <span>Código Integrado</span>
-                            </span>
-                          ) : (
-                            <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-md bg-amber-500/20 text-[9px] font-mono font-bold text-amber-300 border border-amber-500/30">
-                              <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-                              <span>Pendiente de Código</span>
-                            </span>
-                          )}
-                        </div>
-
-                        {/* Bottom Metric Pill Overlay on Image */}
-                        {proj.metrics && proj.metrics.length > 0 && (
-                          <div className="absolute bottom-3 left-3 right-3 z-10 flex flex-wrap gap-1.5">
-                            {proj.metrics.map((m, i) => (
-                              <span
-                                key={i}
-                                className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-900/90 text-slate-200 border border-white/15 backdrop-blur-md"
-                              >
-                                {m}
-                              </span>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-
-                      {/* CARD CONTENT BODY */}
-                      <div className="p-6 space-y-4">
-                        <div>
-                          <h3 className="text-xl font-display font-black text-white group-hover:text-cyan-300 transition-colors">
-                            {proj.title}
-                          </h3>
-                          <p className="text-xs font-mono font-bold text-slate-400 mt-0.5">
-                            {proj.subtitle}
-                          </p>
-                        </div>
-
-                        <p className="text-xs text-slate-300 font-sans leading-relaxed line-clamp-3">
-                          {proj.description}
-                        </p>
-
-                        {/* Tech Stack Chips */}
-                        <div className="flex flex-wrap gap-1.5 pt-1">
-                          {proj.tags.map((tag, tIdx) => (
-                            <span
-                              key={tIdx}
-                              className="px-2 py-1 rounded-md bg-slate-800/80 text-[10px] font-mono text-slate-300 border border-white/10"
-                            >
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
+                      <h3 className="text-xl sm:text-2xl font-display font-bold text-white group-hover:text-cyan-300 transition-colors">
+                        {proj.title}
+                      </h3>
+                      <p className="text-xs font-medium text-slate-400 mt-1">
+                        {proj.subtitle}
+                      </p>
                     </div>
 
-                    {/* CARD FOOTER ACTION BUTTON */}
-                    <div className="p-6 pt-0 border-t border-white/5 mt-4">
-                      <button
-                        onClick={() => onSelectProject(proj)}
-                        className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#8B5CF6] via-[#3B82F6] to-[#22D3EE] hover:opacity-95 text-white font-bold text-xs flex items-center justify-center text-center transition-all duration-300 cursor-pointer shadow-lg shadow-purple-500/20 group/btn"
-                      >
-                        <span>Explorar Demo & Detalles</span>
-                      </button>
+                    <p className="text-sm text-slate-300 leading-relaxed">
+                      {proj.description}
+                    </p>
+
+                    {proj.metrics && proj.metrics.length > 0 && (
+                      <ul className="space-y-2 pt-3 border-t border-white/10">
+                        {proj.metrics.map((m) => (
+                          <li key={m} className="flex items-start space-x-2 text-xs text-slate-200">
+                            <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
+                            <span>{m}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+
+                    <div className="text-xs font-mono text-slate-400 pt-2 border-t border-white/10">
+                      {proj.tags.join(' · ')}
                     </div>
-                  </motion.div>
-                ))}
-              </div>
-            </section>
-          );
-        })}
+                  </div>
+                </div>
+
+                <div className="px-6 sm:px-7 pb-6 pt-2 flex flex-wrap items-center justify-between gap-4">
+                  <button
+                    type="button"
+                    onClick={() => onSelectProject(proj)}
+                    className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    <Play className="w-3.5 h-3.5 fill-current" />
+                    <span>Probar Demo Interactiva</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={scrollToContact}
+                    className="inline-flex items-center space-x-1.5 text-xs font-semibold text-slate-300 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    <span>Solicitar proyecto similar</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+        )}
       </div>
 
-      {/* FOOTER CTA SECTION */}
+      {/* CONTACTO */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
         <Contact config={config} />
       </section>

@@ -12,17 +12,20 @@ import iconMysql from '../../assets/tech-icons/mysql.svg';
 import iconGithub from '../../assets/orbit-icons/github.svg';
 import iconN8n from '../../assets/orbit-icons/n8n.svg';
 
-// Mapa de logo real por nombre de tecnología (fallback al ícono genérico si no hay match)
+// Mapa de logo real por nombre de tecnología (fallback al ícono Lucide correspondiente)
 const REAL_TECH_LOGOS: Record<string, string> = {
   'HTML5': iconHtml5,
   'CSS3': iconCss3,
   'JavaScript': iconJavascript,
   'React': iconReact,
+  'React 19': iconReact,
   'Node.js': iconNodejs,
+  'Node.js & Express': iconNodejs,
   'PHP & Laravel': iconPhp,
   'MySQL': iconMysql,
   'Git & GitHub': iconGithub,
   'n8n': iconN8n,
+  'n8n & Webhooks': iconN8n,
 };
 
 interface TechStackProps {
@@ -140,10 +143,9 @@ export default function TechStack({ technologies }: TechStackProps) {
           <div className="bg-white border border-slate-200/80 rounded-2xl px-5 py-4 text-center relative overflow-hidden shadow-md backdrop-blur-md h-full flex flex-col justify-center items-center">
             {hoveredTech ? (
               <div className="space-y-1 w-full animate-fade-in flex flex-col items-center justify-center">
-                <div className="flex items-center justify-center space-x-1.5">
-                  <span className="w-1.5 h-1.5 bg-[var(--color-primary)] rounded-full animate-ping" />
-                  <span className="text-[10px] font-sans font-extrabold text-purple-700 uppercase tracking-wider">
-                    {hoveredTech.category.toUpperCase()} ESPECIFICACIÓN
+                <div className="flex items-center justify-center">
+                  <span className="text-[11px] font-sans font-semibold text-purple-700">
+                    {hoveredTech.category} · Arquitectura Des-Tec
                   </span>
                 </div>
                 <h4 className="text-xs font-bold text-slate-900 font-sans leading-none">{hoveredTech.name}</h4>

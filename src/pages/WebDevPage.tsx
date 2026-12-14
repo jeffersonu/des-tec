@@ -85,7 +85,7 @@ export default function WebDevPage({ config, onSelectProject }: WebDevPageProps)
   ];
 
   const webTechs = defaultTechnologies.filter(t => 
-    ['frontend', 'tools'].includes(t.category) || t.name === 'Node.js'
+    ['frontend', 'tools'].includes(t.category) || t.name.includes('Node.js')
   );
 
   return (

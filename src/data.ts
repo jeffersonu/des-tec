@@ -1,5 +1,12 @@
 import { AppConfig, Service, PortfolioProject, CaseStudy, WorkStep, Technology, BudgetConfig } from './types';
 
+// Visuales propios generados a medida (sin dependencias externas de stock)
+import imgNexph from './assets/images/project_nexph_saas_1797205621844.jpg';
+import imgCrmWhatsapp from './assets/images/project_crm_whatsapp_1797205621411.jpg';
+import imgRemodelaciones from './assets/images/project_remodelaciones_1797205620581.jpg';
+import imgCargoflow from './assets/images/project_cargoflow_1797205622634.jpg';
+import imgRestaurantPos from './assets/images/project_restaurant_pos_1797205623059.jpg';
+
 export const defaultAppConfig: AppConfig = {
   nombre: 'Des-Tec',
   cargo: 'Desarrollo y Tecnología',
@@ -15,287 +22,262 @@ export const defaultAppConfig: AppConfig = {
     facebook: 'https://www.facebook.com/destec.dev/'
   },
   dominio: 'des-tec.co',
-  
 };
 
 export const defaultServices: Service[] = [
   {
     id: 'web-dev',
     icon: 'Globe',
-    title: 'Desarrollo Web & Apps',
-    description: 'Plataformas web corporativas, landing pages de alta conversión, tiendas online de gran velocidad y aplicaciones web complejas a medida.',
-    features: ['React & Next.js modernos', 'E-commerce optimizados', 'Webs Ultra-Rápidas', 'Responsive Design Absoluto']
+    title: 'Desarrollo Web & Plataformas SaaS',
+    description: 'Plataformas SaaS multi-tenant, portales corporativos y aplicaciones web a medida construidas con arquitectura segura y código limpio.',
+    features: ['React 19 & TypeScript', 'Arquitectura SaaS Multi-rol', 'Pasarelas de Pago Colombia', 'Diseño Responsive Rápido']
   },
   {
     id: 'automation',
     icon: 'Cpu',
-    title: 'Automatización & n8n',
-    description: 'Automatizamos flujos de trabajo repetitivos y unimos tus herramientas de software favoritas utilizando n8n, Zapier y scripts personalizados.',
-    features: ['Flujos n8n avanzados', 'Ahorro de horas manuales', 'Disminución de errores', 'Monitoreo en tiempo real']
+    title: 'Automatización, n8n & Correos',
+    description: 'Automatizamos procesos comerciales y operativos conectando n8n, APIs transaccionales (Brevo), webhooks y flujos de seguimiento sin tareas manuales.',
+    features: ['Workflows n8n Self-Hosted', 'Correos DKIM/DMARC con Brevo', 'Webhooks Idempotentes', 'Alertas y Reportes en Vivo']
   },
   {
     id: 'integrations',
     icon: 'Waypoints',
-    title: 'Integraciones API & CRM',
-    description: 'Conectamos tus sistemas internos (ERP, CRM) con APIs externas y diseñamos e implementamos flujos eficientes para tus bases de datos.',
-    features: ['Conexión segura de datos', 'Automatización de Leads', 'Sincronización bilateral', 'Webhooks en tiempo real']
+    title: 'Integraciones API & Sistemas CRM',
+    description: 'Creamos sistemas CRM y paneles administrativos a medida con control de acceso por roles, sin pagar licencias mensuales por usuario.',
+    features: ['Pipelines Comerciales', 'Control de Acceso RBAC', 'PostgreSQL & Drizzle ORM', 'Sincronización con WhatsApp']
   },
   {
     id: 'whatsapp-chatbots',
     icon: 'MessageSquareText',
-    title: 'Chatbots para WhatsApp',
-    description: 'Desarrollamos bots inteligentes que automatizan la atención al cliente en WhatsApp, califican leads y agendan citas automáticas.',
-    features: ['Integración API oficial', 'Flujos interactivos', 'Respuestas inmediatas 24/7', 'Conexión con CRM']
+    title: 'Flujos y Bots para WhatsApp',
+    description: 'Conectamos campañas de correo, formularios web y atención al cliente con WhatsApp para responder en segundos y registrar cada prospecto.',
+    features: ['Integración WhatsApp API', 'Calificación de Prospectos', 'Trazabilidad en CRM', 'Respuestas Inmediatas 24/7']
   },
   {
     id: 'seo-speed',
     icon: 'TrendingUp',
-    title: 'SEO & Optimización',
-    description: 'Llevamos tu sitio web al primer nivel en Google con SEO técnico avanzado, optimización extrema de velocidad y auditorías Lighthouse.',
-    features: ['Lighthouse superior a 95', 'Estructura SEO Semántica', 'Optimización Core Web Vitals', 'Indexación garantizada']
+    title: 'SEO Técnico & Rendimiento',
+    description: 'Optimizamos velocidad real, arquitectura semántica y Core Web Vitals para posicionar tu plataforma y aumentar la conversión de clientes.',
+    features: ['SEO Semántico & Schema.org', 'Carga Optimizada', 'Core Web Vitals', 'Arquitectura PWA Estable']
   },
   {
     id: 'hosting-consulting',
     icon: 'ShieldCheck',
-    title: 'Hosting, Mantenimiento & Consultoría',
-    description: 'Infraestructura en la nube de alta disponibilidad, soporte continuo y asesoramiento estratégico para tomar decisiones tecnológicas acertadas.',
-    features: ['Hosting Cloud administrado', 'Soporte y parches de seguridad', 'Consultoría de arquitectura', 'Copias de seguridad diarias']
+    title: 'Seguridad, Cloud & Mantenimiento',
+    description: 'Despliegue seguro en la nube, protección OWASP, cumplimiento de Ley 1581 de 2012 y acompañamiento técnico directo en Colombia.',
+    features: ['Seguridad OWASP y CSP', 'Respaldos Automatizados', 'Cumplimiento Habeas Data', 'Soporte Técnico Directo']
   }
 ];
 
+// Stack tecnológico actualizado que refleja la arquitectura real de producción de Des-Tec
 export const defaultTechnologies: Technology[] = [
-  { name: 'HTML5', category: 'frontend', iconName: 'FileCode', tooltip: 'Maquetación web semántica y moderna.' },
-  { name: 'CSS3', category: 'frontend', iconName: 'Layers', tooltip: 'Estilos responsivos, variables CSS avanzadas y layouts robustos.' },
-  { name: 'JavaScript', category: 'frontend', iconName: 'Flame', tooltip: 'Interactividad dinámica de alto rendimiento.' },
-  { name: 'React', category: 'frontend', iconName: 'Atom', tooltip: 'Componentes reactivos y arquitectura de interfaces premium.' },
-  { name: 'Node.js', category: 'backend', iconName: 'Terminal', tooltip: 'Entorno de backend veloz y altamente escalable en Javascript.' },
-  { name: 'PHP & Laravel', category: 'backend', iconName: 'Server', tooltip: 'Desarrollo de API y backends estables con el framework líder.' },
-  { name: 'MySQL', category: 'database', iconName: 'Database', tooltip: 'Bases de datos relacionales robustas y optimizadas.' },
-  { name: 'Git & GitHub', category: 'tools', iconName: 'GitBranch', tooltip: 'Control de versiones e integración continua profesional.' },
-  { name: 'n8n', category: 'tools', iconName: 'Workflow', tooltip: 'Automatizaciones visuales e integraciones fluidas.' }
+  { name: 'React 19', category: 'frontend', iconName: 'Atom', tooltip: 'Interfaces web y plataformas SaaS reactivas de alto rendimiento.' },
+  { name: 'TypeScript', category: 'frontend', iconName: 'FileCode', tooltip: 'Tipado estricto de extremo a extremo para reducir errores en producción.' },
+  { name: 'Tailwind CSS', category: 'frontend', iconName: 'Layers', tooltip: 'Sistemas de diseño consistentes, responsivos y livianos.' },
+  { name: 'Node.js & Express', category: 'backend', iconName: 'Terminal', tooltip: 'APIs REST seguras con validación Zod, rate limiting y control de roles.' },
+  { name: 'PostgreSQL & Drizzle', category: 'database', iconName: 'Database', tooltip: 'Modelado relacional multi-conjunto con integridad transaccional y consultas parametrizadas.' },
+  { name: 'n8n & Webhooks', category: 'tools', iconName: 'Workflow', tooltip: 'Automatización de procesos empresariales autohospedada sin cobros por tarea.' },
+  { name: 'WhatsApp & Brevo API', category: 'tools', iconName: 'MessageSquareText', tooltip: 'Correos autenticados DKIM/DMARC y flujos comerciales conectados a WhatsApp.' },
+  { name: 'Pagos PSE / Nequi / Bre-B', category: 'backend', iconName: 'CreditCard', tooltip: 'Integración de recaudo en Colombia con validación de firma, idempotencia y conciliación.' },
+  { name: 'Git & GitHub', category: 'tools', iconName: 'GitBranch', tooltip: 'Control de versiones profesional y despliegues continuos auditables.' },
+  { name: 'Seguridad OWASP', category: 'backend', iconName: 'ShieldCheck', tooltip: 'Protección contra IDOR, XSS, CSRF, cabeceras Helmet/CSP y Ley 1581 de 2012.' }
 ];
 
+// Catálogo depurado: 5 proyectos reales y verificables (sin duplicados ni ítems pendientes)
 export const defaultProjects: PortfolioProject[] = [
-  // ==========================================
-  // CATEGORÍA 1: DESARROLLO WEB (3 PROYECTOS)
-  // ==========================================
   {
-    id: 'proj-remodelacionesya',
-    title: 'RemodelacionesYa.com',
-    subtitle: 'Presupuestador Web & Visualizador 3D',
-    category: 'Desarrollo Web / SaaS',
-    clientIndustry: 'Bienes Raíces & Arquitectura',
-    routeCategory: ['web'],
-    tags: ['React 18', 'TypeScript', 'Tailwind CSS', 'Dynamic Engine'],
-    metrics: ['⚡ Carga < 120ms', '🎨 Comparador Antes/Después', '🎯 +45% Cotizaciones'],
-    description: 'Plataforma web interactiva para cotizar remodelaciones en tiempo real. Configuración dinámica de acabados, presupuesto inmediato y comparador visual interactivo.',
-    mockupUrl: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
-    liveAppType: 'remodelacionesya',
+    id: 'proj-nexph',
+    title: 'NexPH',
+    subtitle: 'Plataforma SaaS de Propiedad Horizontal y Recaudo en Colombia',
+    category: 'SaaS Empresarial & Fintech',
+    clientIndustry: 'Propiedad Horizontal · Colombia',
+    statusLabel: 'SaaS en Producción',
+    isFlagship: true,
+    accentTheme: 'gold',
+    brandLogo: '/icons/social/logo-nexph.png',
+    routeCategory: ['web', 'crm'],
+    tags: ['React 19', 'Express + TypeScript', 'PostgreSQL + Drizzle', 'PSE / Nequi / Daviplata / Bre-B'],
+    metrics: [
+      'Recaudo PSE, Nequi, Daviplata y Bre-B',
+      'Contabilidad por conjunto en COP',
+      'Roles RBAC: Super Admin, Admin y Residente'
+    ],
+    description: 'Plataforma SaaS diseñada para conjuntos cerrados y edificios en Colombia. Centraliza el cobro de administración con pagos digitales locales, conciliación automática con idempotencia, contabilidad independiente por copropiedad y aislamiento estricto de datos por rol.',
+    problem: 'Administraciones de propiedad horizontal dependiendo de hojas de cálculo, comprobantes enviados por chat y conciliaciones manuales propensas a errores y cruces de información.',
+    solution: 'Arquitectura multi-conjunto en Express, TypeScript y PostgreSQL con Drizzle ORM, pasarelas colombianas (PSE, Nequi, Daviplata y Bre-B), verificación de webhooks y control de acceso RBAC sin riesgo de IDOR.',
+    impact: 'Conciliación transparente en tiempo real en pesos colombianos (COP), trazabilidad única por transacción y autoservicio 24/7 para residentes y administradores.',
+    mockupUrl: imgNexph,
+    liveAppType: 'nexph',
     isIntegrated: true,
-    sourcePath: 'github.com/jeffersonu/pagina-remodelaciones',
-    demoId: 'proj-remodelacionesya'
+    sourcePath: 'nexph.des-tec.co',
+    demoId: 'proj-nexph'
   },
-  {
-    id: 'proj-financial',
-    title: 'CargoFlow ERP',
-    subtitle: 'Sistema CRM & ERP para Logística e Importaciones',
-    category: 'Plataformas Web & Logística',
-    clientIndustry: 'Agencias de Carga & Logística',
-    routeCategory: ['web'],
-    tags: ['React', 'TypeScript', 'Tailwind CSS', 'Cotizador CBM', 'Tracking'],
-    metrics: ['🚢 Cotizador CBM', '📍 Tracking Marítimo', '📦 +10K Envíos/Mes'],
-    description: 'Plataforma ERP y CRM integral para agencias de carga internacional. Sistema interactivo para cálculo de volumen cúbico (CBM), cotización automática de fletes marinos/aéreos y seguimiento de contenedores.',
-    mockupUrl: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80',
-    liveAppType: 'cargoflow',
-    isIntegrated: true,
-    sourcePath: 'github.com/jeffersonu/CargoFlowERP',
-    demoId: 'proj-financial'
-  },
-  {
-    id: 'proj-nexustech',
-    title: 'Restaurant System POS',
-    subtitle: 'Menú Digital, Comandas de Cocina (KDS) & Control de Mesas',
-    category: 'Plataformas Web & Gastronomía',
-    clientIndustry: 'Restaurantes & Gastronomía',
-    routeCategory: ['web'],
-    tags: ['React', 'TypeScript', 'POS System', 'KDS Cocina', 'Menú Digital'],
-    metrics: ['🍽️ Menú Interactivo', '⚡ Pedidos < 5s', '📊 +45% Eficiencia'],
-    description: 'Sistema web integral para restaurantes y negocios gastronómicos. Incluye punto de venta (POS), comandas digitales en cocina (KDS), gestión visual de mesas y control de ventas.',
-    mockupUrl: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=80',
-    liveAppType: 'restaurant',
-    isIntegrated: true,
-    sourcePath: 'src/demos/restaurant',
-    demoId: 'proj-nexustech'
-  },
-
-  // ==========================================
-  // CATEGORÍA 2: AUTOMATIZACIONES (3 PROYECTOS)
-  // ==========================================
   {
     id: 'proj-crm-whatsapp',
-    title: 'AeroSync Chatbot WhatsApp',
-    subtitle: 'Atención 24/7 con Meta Cloud API & n8n',
-    category: 'Automatización / WhatsApp',
-    clientIndustry: 'E-Commerce & Servicios',
-    routeCategory: ['automation'],
-    tags: ['WhatsApp Cloud API', 'n8n Webhook', 'Gemini AI', 'CRM Sync'],
-    metrics: ['🤖 Respuesta < 3 Segundos', '⚡ 24/7 Disponible', '🎯 Ahorro 320h/mes'],
-    description: 'Bot de WhatsApp inteligente conectado con la API Oficial de Meta. Califica clientes potenciales en tiempo real, resuelve preguntas frecuentes e inserta prospectos al CRM.',
-    mockupUrl: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80',
+    title: 'CRM Prospección & Envíos WhatsApp',
+    subtitle: 'Seguimiento de Leads, Correos Corporativos y Puente Móvil WhatsApp',
+    category: 'Automatización & CRM Comercial',
+    clientIndustry: 'Ventas B2B & Automatización',
+    statusLabel: 'En Producción',
+    accentTheme: 'emerald',
+    routeCategory: ['automation', 'crm'],
+    tags: ['Brevo REST API', 'n8n / Apps Script', 'Puente WhatsApp', 'DKIM & DMARC'],
+    metrics: [
+      'Correos autenticados con dominio propio',
+      'Registro automático de clics por prospecto',
+      'Apertura directa a WhatsApp móvil y web'
+    ],
+    description: 'Sistema comercial que integra envío de correos corporativos autenticados, seguimiento de interacción por prospecto en tiempo real, puente optimizado hacia WhatsApp y tablero de calificación de leads.',
+    problem: 'Equipos comerciales enviando propuestas manuales que caían en spam y perdiendo trazabilidad sobre qué prospectos mostraban interés real.',
+    solution: 'Integración de dominio autenticado con Brevo API, página puente inteligente con detección móvil para abrir WhatsApp con mensaje prellenado y registro automático en CRM/n8n.',
+    impact: 'Mayor entregabilidad en bandeja principal, respuesta inmediata en WhatsApp y visibilidad completa del embudo comercial.',
+    mockupUrl: imgCrmWhatsapp,
     liveAppType: 'crm-whatsapp',
     isIntegrated: true,
-    sourcePath: 'src/demos/proj-crm-whatsapp',
+    sourcePath: 'crm.des-tec.co',
     demoId: 'proj-crm-whatsapp'
   },
   {
-    id: 'proj-n8n-workflow',
-    title: 'WorkFlow Sync Engine',
-    subtitle: 'Orquestación de Procesos & Sync Multicanal',
-    category: 'Automatización / n8n',
-    clientIndustry: 'Operaciones & Finanzas',
-    routeCategory: ['automation'],
-    tags: ['n8n Self-Hosted', 'Google Sheets API', 'Slack Bot', 'Webhooks'],
-    metrics: ['🔄 Sincronización Automática', '0% Errores Manuales', '⚡ +500 Triggers/Día'],
-    description: 'Motor de integración n8n autohospedado que procesa correos, actualiza hojas de cálculo en tiempo real, genera comprobantes en PDF y notifica alertas críticas por Slack y WhatsApp.',
-    mockupUrl: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80',
-    liveAppType: 'crm-whatsapp',
+    id: 'proj-remodelacionesya',
+    title: 'RemodelacionesYa',
+    subtitle: 'Cotizador Web Interactivo & Comparador Visual Antes/Después',
+    category: 'Desarrollo Web & Conversión',
+    clientIndustry: 'Arquitectura & Remodelación',
+    statusLabel: 'Demo Interactiva',
+    accentTheme: 'violet',
+    routeCategory: ['web'],
+    tags: ['React', 'TypeScript', 'Tailwind CSS', 'Motor de Presupuestos'],
+    metrics: [
+      'Estimación instantánea por m² y acabados',
+      'Comparador interactivo Antes/Después',
+      'Captura de prospectos calificados'
+    ],
+    description: 'Aplicación web interactiva para que clientes de remodelación configuren espacios, niveles de acabado y áreas en metros cuadrados, obteniendo un presupuesto estimado al instante con comparador visual.',
+    problem: 'Cotizaciones iniciales tardaban días en responderse manualmente, enfriando prospectos interesados en remodelar.',
+    solution: 'Cotizador web dinámico con desglose transparente de materiales, mano de obra y cronograma, listo para convertir visitas en citas comerciales.',
+    impact: 'Prospectos mejor informados desde el primer contacto y reducción drástica del tiempo de pre-cotización.',
+    mockupUrl: imgRemodelaciones,
+    liveAppType: 'remodelacionesya',
     isIntegrated: true,
-    sourcePath: 'src/demos/proj-n8n-workflow',
-    demoId: 'proj-n8n-workflow'
+    sourcePath: 'remodelaciones.des-tec.co',
+    demoId: 'proj-remodelacionesya'
   },
-  {
-    id: 'proj-auto-invoice',
-    title: 'SmartDoc AI & Invoice Extractor',
-    subtitle: 'Procesamiento Inteligente de Documentos con IA',
-    category: 'Automatización / OCR & IA',
-    clientIndustry: 'Legaltech & Contabilidad',
-    routeCategory: ['automation'],
-    tags: ['Gemini AI Vision', 'n8n Workflow', 'PDF OCR Engine', 'ERP Sync'],
-    metrics: ['🧠 Extracción IA con Gemini', '⏱️ Procesamiento en 2s', '📄 100% Sin Papel'],
-    description: 'Workflow automatizado que extrae campos clave de facturas, contratos y PDFs escaneados utilizando modelos de IA, sincronizándolos automáticamente con el sistema contable.',
-    mockupUrl: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80',
-    liveAppType: 'visualizer',
-    isIntegrated: true,
-    sourcePath: 'src/demos/proj-auto-invoice',
-    demoId: 'proj-auto-invoice'
-  },
-
-  // ==========================================
-  // CATEGORÍA 3: CRM & PANELES (3 PROYECTOS)
-  // ==========================================
   {
     id: 'proj-cargoflow',
-    title: 'CargoFlow CRM Logístico',
-    subtitle: 'Gestión de Fletes, Pedidos & Trazabilidad',
-    category: 'Software CRM / Panel SaaS',
-    clientIndustry: 'Logística & Comercio Exterior',
-    routeCategory: ['crm'],
-    tags: ['React Router', 'Flete Calculator', 'Dashboard Realtime', 'TypeScript'],
-    metrics: ['🚢 Cotizador de Fletes CBM', '📍 Tracking en Vivo', '📦 +10K Envíos/Mes'],
-    description: 'Plataforma CRM especializada para empresas de carga internacional. Cotización automática de contenedores FCL/LCL, cálculo de volumen cúbico y rastreo marítimo.',
-    mockupUrl: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80',
+    title: 'CargoFlow Logística & Fletes',
+    subtitle: 'Cotizador de Contenedores CBM, Gestión de Envíos y Tracking',
+    category: 'Plataforma Web & CRM Logístico',
+    clientIndustry: 'Comercio Exterior & Carga',
+    statusLabel: 'Demo Interactiva',
+    accentTheme: 'sky',
+    routeCategory: ['web', 'crm'],
+    tags: ['React', 'TypeScript', 'Cálculo CBM FCL/LCL', 'Tracking Marítimo'],
+    metrics: [
+      'Cálculo automático de volumen cúbico (CBM)',
+      'Tarifas por contenedor FCL / LCL',
+      'Trazabilidad visual de embarques'
+    ],
+    description: 'Plataforma web y panel operativo para agencias de carga internacional. Permite calcular volumen cúbico, simular fletes marítimos y aéreos, y consultar el avance de contenedores en tránsito.',
+    problem: 'Cálculo manual de cubicaje y tarifas en hojas de cálculo que generaba demoras y discrepancias al cotizar importaciones.',
+    solution: 'Motor web de cotización logística con reglas por tipo de contenedor, peso y ruta, integrado a un panel de seguimiento de embarques.',
+    impact: 'Cotizaciones logísticas en segundos y mejor experiencia de transparencia para importadores y exportadores.',
+    mockupUrl: imgCargoflow,
     liveAppType: 'cargoflow',
     isIntegrated: true,
-    sourcePath: 'src/demos/proj-cargoflow',
+    sourcePath: 'cargoflow.des-tec.co',
     demoId: 'proj-cargoflow'
   },
   {
-    id: 'proj-apex-crm',
-    title: 'Apex Sales CRM',
-    subtitle: 'Pipeline Kanban & Control de Facturación',
-    category: 'Software Empresarial / CRM',
-    clientIndustry: 'Distribución & Ventas B2B',
-    routeCategory: ['crm'],
-    tags: ['Kanban Drag & Drop', 'Roles & RBAC', 'PDF Invoicing', 'Recharts'],
-    metrics: ['📊 Pipeline Kanban Interactivo', '📈 +38% Cierre de Ventas', '🧾 Facturación PDF'],
-    description: 'CRM comercial con tablero Kanban arrastrable para gestionar etapas de ventas, seguimiento de prospectos, generación de cotizaciones PDF y reportes analíticos de rendimiento.',
-    mockupUrl: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=80',
-    liveAppType: 'kanban',
+    id: 'proj-restaurant-pos',
+    title: 'Restaurant System POS & KDS',
+    subtitle: 'Menú Digital QR, Comandas en Cocina y Control de Mesas',
+    category: 'Plataforma Web & Gastronomía',
+    clientIndustry: 'Restaurantes & Hospitalidad',
+    statusLabel: 'Demo Interactiva',
+    accentTheme: 'amber',
+    routeCategory: ['web'],
+    tags: ['React', 'TypeScript', 'Menú QR Interactivo', 'KDS Cocina'],
+    metrics: [
+      'Flujo directo de mesa a pantalla de cocina',
+      'Control visual de ocupación y cuentas',
+      'Catálogo digital editable en tiempo real'
+    ],
+    description: 'Sistema web integral para restaurantes que conecta la carta digital por código QR con la gestión visual de mesas, el tablero de comandas en cocina (KDS) y el cierre de cuenta.',
+    problem: 'Comandas en papel perdidas en horas pico, demoras en cocina y falta de control centralizado de mesas abiertas.',
+    solution: 'Interfaz POS + KDS liviana en navegador, sin hardware costoso propietario, optimizada para tablets y móviles.',
+    impact: 'Pedidos más ordenados entre salón y cocina, menor error en cuentas y rotación más ágil de mesas.',
+    mockupUrl: imgRestaurantPos,
+    liveAppType: 'restaurant',
     isIntegrated: true,
-    sourcePath: 'src/demos/proj-apex-crm',
-    demoId: 'proj-apex-crm'
-  },
-  {
-    id: 'proj-medismart-crm',
-    title: 'MediSmart CRM Médico & Agendamiento',
-    subtitle: 'Gestión de Pacientes & Citas con WhatsApp',
-    category: 'Software Médico / CRM Especializado',
-    clientIndustry: 'Salud & Clínicas Privadas',
-    routeCategory: ['crm'],
-    tags: ['Agendamiento React', 'WhatsApp API', 'Seguridad de Datos', 'Analytics'],
-    metrics: ['🏥 0% Citas Perdidas', '📲 Recordatorios WhatsApp', '📋 Ficha Clínica Segura'],
-    description: 'CRM médico adaptado para centros de salud. Agendamiento inteligente de turnos, recordatorios automáticos de citas por WhatsApp y panel de historia clínica para especialistas.',
-    mockupUrl: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80',
-    liveAppType: 'pending',
-    isIntegrated: false,
-    sourcePath: 'github.com/des-tec/medismart-crm',
-    demoId: 'proj-medismart-crm'
+    sourcePath: 'pos.des-tec.co',
+    demoId: 'proj-restaurant-pos'
   }
 ];
 
+// Casos de estudio basados en proyectos reales desarrollados por Des-Tec
 export const defaultCaseStudies: CaseStudy[] = [
   {
-    id: 'case-1',
-    proyecto: 'Optimización de Plataforma E-Commerce',
-    problema: 'Tasa de abandono de carrito de un 58% debido a tiempos de carga extremadamente lentos (>4 segundos) y caídas intermitentes del servidor durante campañas masivas de marketing.',
-    solucion: 'Re-arquitectura completa del frontend utilizando React y optimización del checkout mediante caché perimetral inteligente, minimizando peticiones innecesarias.',
-    resultado: 'Tiempos de respuesta interactiva reducidos a 400ms (una reducción del 90%) y un incremento neto del 32% en la tasa de conversión global de ventas.',
-    iconName: 'TrendingUp'
+    id: 'case-nexph',
+    proyecto: 'NexPH — SaaS de Propiedad Horizontal',
+    problema: 'Los conjuntos cerrados gestionaban cartera, pagos de administración y soportes en hojas de cálculo y chats de WhatsApp, generando demoras en conciliación y riesgo de errores contables.',
+    solucion: 'Arquitectura SaaS multi-conjunto en Express, TypeScript y PostgreSQL (Drizzle ORM) con recaudo vía PSE, Nequi, Daviplata y Bre-B, validación de webhooks con idempotencia y permisos estrictos por rol y conjunto.',
+    resultado: 'Recaudo y conciliación automática en pesos colombianos (COP), historial auditable por apartamento y aislamiento total de datos bajo criterios de la Ley 1581 de 2012.',
+    iconName: 'ShieldCheck'
   },
   {
-    id: 'case-2',
-    proyecto: 'Automatización de Facturación y Finanzas',
-    problema: 'Más de 20 horas semanales dedicadas a registrar depósitos de clientes y conciliar facturas de forma manual, ocasionando demoras de hasta 5 días en la facturación y frecuentes errores humanos.',
-    solucion: 'Sincronización en tiempo real vía webhooks integrando la pasarela de pagos con el sistema contable utilizando flujos de automatización en n8n.',
-    resultado: 'Automatización del 100% del proceso de facturación, eliminando retrasos a cero minutos y reduciendo por completo los errores de conciliación manual.',
-    iconName: 'Cpu'
-  },
-  {
-    id: 'case-3',
-    proyecto: 'Asistente Multiagente para WhatsApp',
-    problema: 'Equipo de soporte telefónico saturado y con tiempos promedio de respuesta superiores a las 2 horas para preguntas frecuentes de clientes recurrentes.',
-    solucion: 'Chatbot automatizado interactivo integrado con la API de WhatsApp Business que califica clientes potenciales y resuelve preguntas frecuentes en segundos.',
-    resultado: 'Resolución inmediata del 80% de las consultas básicas y liberación de 15 horas semanales del equipo comercial para enfocarse en prospectos de alto valor.',
+    id: 'case-crm-wa',
+    proyecto: 'CRM de Prospección + Embudo WhatsApp',
+    problema: 'Las campañas de prospección por correo perdían trazabilidad, caían en carpetas de spam y obligaban a abrir conversaciones manuales sin saber qué contacto respondía.',
+    solucion: 'Autenticación DNS completa (SPF, DKIM y DMARC) con Brevo REST API, página puente con apertura nativa de WhatsApp en móviles y registro en segundo plano de clics en el CRM.',
+    resultado: 'Entregabilidad directa a bandeja principal, inicio de conversaciones por WhatsApp en un toque y control claro de cada prospecto en seguimiento.',
     iconName: 'Zap'
+  },
+  {
+    id: 'case-cotizadores',
+    proyecto: 'Cotizadores Web: CargoFlow & RemodelacionesYa',
+    problema: 'Negocios de logística y remodelación perdían clientes potenciales por tardar horas en calcular presupuestos básicos por metro cuadrado o volumen cúbico (CBM).',
+    solucion: 'Desarrollo de aplicaciones web interactivas a medida con motores de cálculo en tiempo real, comparadores visuales y envío directo del requerimiento al equipo comercial.',
+    resultado: 'Estimaciones inmediatas disponibles 24/7 desde cualquier celular y prospectos mejor calificados antes de pasar a cierre comercial.',
+    iconName: 'TrendingUp'
   }
 ];
 
 export const workSteps: WorkStep[] = [
   {
     number: '01',
-    title: 'Análisis Estratégico',
-    description: 'Estudiamos tus metas comerciales, tus sistemas de software actuales y definimos la arquitectura idónea para escalar.',
-    details: ['Reunión técnica inicial', 'Definición de requerimientos', 'Estudio de cuellos de botella']
+    title: 'Diagnóstico y Arquitectura',
+    description: 'Analizamos tu operación actual, identificamos cuellos de botella y definimos el alcance, seguridad y modelo de datos exacto.',
+    details: ['Levantamiento técnico y de negocio', 'Diseño de base de datos y roles', 'Cronograma claro por entregables']
   },
   {
     number: '02',
-    title: 'Diseño UX/UI Premium',
-    description: 'Diseñamos prototipos de alta fidelidad que reflejan elegancia, espacio, legibilidad extrema y una experiencia futurista memorable.',
-    details: ['Dirección de marca y estilo', 'Wireframes interactivos', 'Aprobación de la paleta y layouts']
+    title: 'Diseño de Interfaz y Flujos',
+    description: 'Estructuramos vistas limpias, legibles y pensadas primero para móvil y operación diaria, sin recargar al usuario.',
+    details: ['Prototipos interactivos validados', 'Enfoque en conversión y claridad', 'Accesibilidad y diseño responsive']
   },
   {
     number: '03',
-    title: 'Desarrollo de Alta Costura',
-    description: 'Escribimos código limpio, modular, tipado de punta a punta y optimizado para una velocidad y rendimiento impecable.',
-    details: ['React & Next-Gen Frameworks', 'Estructuración modular sólida', 'Sin dependencias innecesarias']
+    title: 'Desarrollo a Medida y Seguridad',
+    description: 'Construimos frontend y backend en TypeScript con validación en servidor, control de acceso por rol y cero plantillas genéricas.',
+    details: ['Código limpio y mantenible', 'Validación estricta y protección OWASP', 'Integración de pagos y APIs reales']
   },
   {
     number: '04',
-    title: 'Automatización & Pruebas',
-    description: 'Implementamos flujos n8n/APIs y realizamos pruebas rigurosas de carga, latencia, accesibilidad WCAG y compatibilidad móvil.',
-    details: ['Validación de automatizaciones', 'Auditoría Lighthouse > 95', 'Pruebas de respuesta extrema']
+    title: 'Automatización y Pruebas',
+    description: 'Conectamos flujos de correo, WhatsApp o n8n y validamos velocidad, seguridad y comportamiento en dispositivos reales.',
+    details: ['Pruebas funcionales y de carga', 'Verificación de webhooks e idempotencia', 'Validación en Android, iOS y escritorio']
   },
   {
     number: '05',
-    title: 'Implementación Cloud',
-    description: 'Desplegamos en servidores cloud de alto rendimiento con redundancia, SSL, compresión Gzip/Brotli y CDN global.',
-    details: ['Despliegue sin interrupciones', 'Monitoreo de telemetría de red', 'Configuración de seguridad perimetral']
+    title: 'Despliegue Cloud Propio',
+    description: 'Publicamos en infraestructura segura con HTTPS obligatorio, DNS autenticado y respaldos automáticos bajo tu control.',
+    details: ['Dominio y correos corporativos listos', 'Certificados SSL y cabeceras seguras', 'Sin cobros ocultos por usuario']
   },
   {
     number: '06',
-    title: 'Soporte y Evolución',
-    description: 'Acompañamos a tu empresa con mantenimiento proactivo, actualizaciones periódicas de seguridad y optimizaciones de conversión.',
-    details: ['Actualizaciones mensuales', 'Monitoreo de estado y SLAs', 'Asesoría de escalabilidad futura']
+    title: 'Soporte y Evolución Continua',
+    description: 'Acompañamos el crecimiento de tu plataforma con mantenimiento preventivo, mejoras iterativas y soporte técnico directo.',
+    details: ['Acompañamiento directo en Colombia', 'Actualizaciones de seguridad', 'Escalabilidad por nuevos módulos']
   }
 ];
 
@@ -325,4 +307,3 @@ export const defaultBudgetConfig: BudgetConfig = {
     ]
   }
 };
-

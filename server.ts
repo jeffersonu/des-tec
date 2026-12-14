@@ -1,4 +1,5 @@
 import express from 'express';
+import http from 'http';
 import path from 'path';
 import { createServer as createViteServer } from 'vite';
 import dotenv from 'dotenv';
@@ -34,16 +35,16 @@ app.use((req, res, next) => {
   const isProd = process.env.NODE_ENV === 'production';
 
   if (isProd) {
-    // Rigid Production CSP: Highly restrictive to safeguard user sessions
+    // CSP estricto en producción con dominios explícitos requeridos (Cloudflare Turnstile, GA4 y HubSpot)
     res.setHeader(
       'Content-Security-Policy',
       "default-src 'self'; " +
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://challenges.cloudflare.com https://www.googletagmanager.com; " +
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://challenges.cloudflare.com https://www.googletagmanager.com https://js.hs-scripts.com https://js.hs-banner.com https://js.hs-analytics.net https://js.hscollectedforms.net; " +
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
       "img-src 'self' data: blob: https:; " +
       "font-src 'self' data: https://fonts.gstatic.com; " +
-      "frame-src 'self' https://challenges.cloudflare.com; " +
-      "connect-src 'self' https://challenges.cloudflare.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; " +
+      "frame-src 'self' https://challenges.cloudflare.com https://*.hubspot.com https://*.hsforms.com; " +
+      "connect-src 'self' https://challenges.cloudflare.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.hubspot.com https://*.hsforms.com https://*.hsforms.net https://*.hs-analytics.net https://*.hs-banner.com https://*.hscollectedforms.net; " +
       "media-src 'self'; " +
       "object-src 'none'; " +
       "base-uri 'self'; " +
@@ -55,10 +56,8 @@ app.use((req, res, next) => {
 
     // Strict-Transport-Security (HSTS): Tells browsers to always use HTTPS for the next year
     res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
-  } else {
-    // In development, do not enforce SAMEORIGIN to allow seamless rendering inside the AI Studio preview iframe
-    res.setHeader('X-Frame-Options', 'ALLOWALL');
   }
+  // En desarrollo omitimos X-Frame-Options (la directiva 'ALLOWALL' no existe en el estándar y genera error en Chrome)
 
   // X-Content-Type-Options: Prevents browsers from trying to MIME-sniff the content-type
   res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -66,8 +65,8 @@ app.use((req, res, next) => {
   // Referrer-Policy: Prevents leaking origin information across different domains
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
 
-  // Permissions-Policy: De-activates device camera, microphone, and geolocation to protect user privacy
-  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), interest-cohort=()');
+  // Permissions-Policy: Desactiva cámara, micrófono y geolocalización (sin directivas obsoletas como interest-cohort)
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
 
   // Legacy protection headers
   res.setHeader('X-XSS-Protection', '1; mode=block');
@@ -160,10 +159,18 @@ app.post('/api/verify-contact', async (req, res) => {
 // ==========================================
 
 async function startServer() {
+  const httpServer = http.createServer(app);
+
   if (process.env.NODE_ENV !== 'production') {
-    // Vite Dev Server middleware mode for local real-time development
+    // Desactiva HMR detrás del proxy de vista previa Cloud Run (donde WebSocket de Vite no aplica) o si DISABLE_HMR=true; mantiene HMR activo en local
+    const disableHmr = process.env.DISABLE_HMR === 'true' || Boolean(process.env.K_SERVICE);
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        ...(disableHmr
+          ? { hmr: false as const, ws: false as const }
+          : { hmr: { server: httpServer } }),
+      },
       appType: 'spa',
     });
     app.use(vite.middlewares);
@@ -178,7 +185,7 @@ async function startServer() {
     console.log('[Production Server] Static assets mounted.');
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
+  httpServer.listen(PORT, '0.0.0.0', () => {
     console.log(`[Server] Active and listening securely on port http://0.0.0.0:${PORT}`);
   });
 }

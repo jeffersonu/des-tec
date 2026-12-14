@@ -15,11 +15,12 @@ import {
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { AppConfig, PortfolioProject } from '../types';
-import { defaultCaseStudies } from '../data';
+import { defaultCaseStudies, defaultProjects } from '../data';
 
 import SeoHead from '../components/ui/SeoHead';
 import PageHeroCarousel from '../components/ui/PageHeroCarousel';
 import { getHomeSlides } from '../data/carouselData';
+import FeaturedProjectsShowcase from '../components/sections/FeaturedProjectsShowcase';
 import SobreMi from '../components/sections/SobreMi';
 import Stats from '../components/sections/Stats';
 import CasosEstudio from '../components/sections/CasosEstudio';
@@ -31,7 +32,7 @@ interface HomePageProps {
   onSelectProject: (project: PortfolioProject) => void;
 }
 
-export default function HomePage({ config }: HomePageProps) {
+export default function HomePage({ config, onSelectProject }: HomePageProps) {
   const scrollToContact = () => {
     const element = document.getElementById('contacto');
     if (element) {
@@ -258,6 +259,13 @@ export default function HomePage({ config }: HomePageProps) {
           })}
         </div>
       </section>
+
+      {/* PROYECTOS REALES EN PRODUCCIÓN — NEXPH PROTAGONISTA + 4 SISTEMAS VERIFICABLES */}
+      <FeaturedProjectsShowcase
+        projects={defaultProjects}
+        onSelectProject={onSelectProject}
+        onRequestQuote={scrollToContact}
+      />
 
       {/* POR QUÉ ELEGIR DES-TEC */}
       <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -1,89 +1,60 @@
-import webDevBanner1 from '../assets/images/web_dev_banner_1_clean.jpg';
-import webDevBanner1Mobile from '../assets/images/web_dev_banner_1_mobile.jpg';
-import webDevBanner1Tablet from '../assets/images/web_dev_banner_1_tablet.jpg';
-
-import webDevBanner2 from '../assets/images/web_dev_banner_2_clean.jpg';
-import webDevBanner2Mobile from '../assets/images/web_dev_banner_2_mobile.jpg';
-import webDevBanner2Tablet from '../assets/images/web_dev_banner_2_tablet.jpg';
-
-import webDevBanner3 from '../assets/images/web_dev_banner_3_clean.jpg';
-import webDevBanner3Mobile from '../assets/images/web_dev_banner_3_mobile.jpg';
-import webDevBanner3Tablet from '../assets/images/web_dev_banner_3_tablet.jpg';
-
-import autoBanner1 from '../assets/images/automation_banner_1_clean.jpg';
-import autoBanner1Mobile from '../assets/images/automation_banner_1_mobile.jpg';
-import autoBanner1Tablet from '../assets/images/automation_banner_1_tablet.jpg';
-
-import autoBanner2 from '../assets/images/automation_banner_2_clean.jpg';
-import autoBanner2Mobile from '../assets/images/automation_banner_2_mobile.jpg';
-import autoBanner2Tablet from '../assets/images/automation_banner_2_tablet.jpg';
-
-import crmBanner1 from '../assets/images/crm_banner_1_clean.jpg';
-import crmBanner1Mobile from '../assets/images/crm_banner_1_mobile.jpg';
-import crmBanner1Tablet from '../assets/images/crm_banner_1_tablet.jpg';
-
-import crmBanner2 from '../assets/images/crm_banner_2_clean.jpg';
-import crmBanner2Mobile from '../assets/images/crm_banner_2_mobile.jpg';
-import crmBanner2Tablet from '../assets/images/crm_banner_2_tablet.jpg';
-
-import sobreMiBanner1 from '../assets/images/sobre_mi_banner_1_clean.jpg';
-import sobreMiBanner1Mobile from '../assets/images/sobre_mi_banner_1_mobile.jpg';
-import sobreMiBanner1Tablet from '../assets/images/sobre_mi_banner_1_tablet.jpg';
+import bannerNosotrosStudio from '../assets/images/banner_nosotros_studio_1797206480336.jpg';
+import bannerWebSaas from '../assets/images/banner_web_saas_1797206480451.jpg';
+import bannerAutomationCloud from '../assets/images/banner_automation_cloud_1797206482266.jpg';
+import bannerCrmExecutive from '../assets/images/banner_crm_executive_1797206481907.jpg';
+import bannerArchitectureCloud from '../assets/images/banner_architecture_cloud_1797206482563.jpg';
+import bannerNexphSaas from '../assets/images/project_nexph_saas_1797205621844.jpg';
 
 import { CarouselSlide } from '../components/ui/PageHeroCarousel';
 
 // 1. HOME PAGE CAROUSEL SLIDES
 export const getHomeSlides = (scrollToContact: () => void): CarouselSlide[] => [
   {
-    id: 'home-web',
-    image: webDevBanner1,
-    mobileImage: webDevBanner1Mobile,
-    tabletImage: webDevBanner1Tablet,
-    badge: 'Desarrollo Web & SaaS',
-    title: 'Soluciones Web Rápidas, Modernas y Escalables',
-    description: 'Creamos experiencias digitales de alto impacto que transforman visitantes en clientes con React y TypeScript.',
-    ctaText: 'Cotizar Proyecto Web',
+    id: 'home-saas-nexph',
+    image: bannerNexphSaas,
+    badge: 'Plataforma SaaS en Producción · NexPH',
+    title: 'Software a Medida y Plataformas SaaS Listas para Escalar',
+    description:
+      'Construimos productos reales como NexPH para propiedad horizontal en Colombia: pagos en COP, contabilidad por conjunto y control estricto de roles.',
+    ctaText: 'Cotizar Mi Proyecto',
     ctaAction: scrollToContact,
-    tags: ['React 18', 'TypeScript', 'Tailwind CSS', 'Performance <150ms'],
+    tags: ['React 19', 'TypeScript', 'Express & PostgreSQL', 'PSE · Nequi · Bre-B'],
+    themeColor: 'amber'
+  },
+  {
+    id: 'home-web',
+    image: bannerWebSaas,
+    badge: 'Desarrollo Web & Arquitectura',
+    title: 'Aplicaciones Web Rápidas, Seguras y Sin Plantillas',
+    description:
+      'Diseñamos portales corporativos, cotizadores interactivos y paneles administrativos con código limpio orientado a velocidad y conversión.',
+    ctaText: 'Solicitar Diagnóstico Web',
+    ctaAction: scrollToContact,
+    tags: ['React 19', 'Tailwind CSS', 'SEO Técnico', 'Arquitectura Segura'],
     themeColor: 'sky'
   },
   {
     id: 'home-auto',
-    image: autoBanner1,
-    mobileImage: autoBanner1Mobile,
-    tabletImage: autoBanner1Tablet,
-    badge: 'Automatización & n8n',
-    title: 'Automatizamos Tus Procesos, Optimizamos Tu Éxito',
-    description: 'Workflows inteligentes que integran tus apps, eliminan el trabajo repetitivo y ahorran cientos de horas.',
+    image: bannerAutomationCloud,
+    badge: 'Automatización & Flujos Cloud',
+    title: 'Automatizamos Procesos Comerciales y Operativos 24/7',
+    description:
+      'Conectamos formularios, correos, WhatsApp y bases de datos con flujos confiables para eliminar tareas manuales repetitivas.',
     ctaText: 'Diseñar Automatización',
     ctaAction: scrollToContact,
-    tags: ['n8n Self-Hosted', 'WhatsApp API', 'Integración CRM', 'Workflows IA'],
+    tags: ['n8n & Webhooks', 'WhatsApp API', 'Google Apps Script', 'Integración CRM'],
     themeColor: 'emerald'
   },
   {
     id: 'home-crm',
-    image: crmBanner1,
-    mobileImage: crmBanner1Mobile,
-    tabletImage: crmBanner1Tablet,
-    badge: 'CRM & Paneles Comercial',
-    title: 'CRM Inteligente: Conecta, Gestiona y Haz Crecer Tu Empresa',
-    description: 'Tableros Kanban de ventas, cotizadores automáticos y reportes en tiempo real adaptados a tu negocio.',
-    ctaText: 'Ver Demostración CRM',
+    image: bannerCrmExecutive,
+    badge: 'CRM & Seguimiento Comercial',
+    title: 'Sistemas CRM a Medida para Convertir Más Prospectos',
+    description:
+      'Centraliza clientes, campañas por correo, seguimiento de clics a WhatsApp y tableros de ventas diseñados exactamente para tu operación.',
+    ctaText: 'Solicitar Demo CRM',
     ctaAction: scrollToContact,
-    tags: ['Pipelines Visuales', 'Generador PDF', 'Métricas KPI', 'Control de Roles'],
-    themeColor: 'amber'
-  },
-  {
-    id: 'home-tech',
-    image: webDevBanner2,
-    mobileImage: webDevBanner2Mobile,
-    tabletImage: webDevBanner2Tablet,
-    badge: 'Ingeniería Artesanal',
-    title: 'Tecnología Que Conecta Ideas Con Resultados Reales',
-    description: 'Desarrollo de software a medida sin plantillas obsoletas para empresas preparadas para escalar.',
-    ctaText: 'Hablar Con Un Desarrollador',
-    ctaAction: scrollToContact,
-    tags: ['Next.js', 'Node.js', 'Laravel', 'Docker Cloud'],
+    tags: ['Prospección & Brevo', 'Seguimiento WhatsApp', 'Pipelines Kanban', 'Control de Roles'],
     themeColor: 'purple'
   }
 ];
@@ -92,42 +63,39 @@ export const getHomeSlides = (scrollToContact: () => void): CarouselSlide[] => [
 export const getWebDevSlides = (scrollToContact: () => void): CarouselSlide[] => [
   {
     id: 'web-1',
-    image: webDevBanner1,
-    mobileImage: webDevBanner1Mobile,
-    tabletImage: webDevBanner1Tablet,
+    image: bannerWebSaas,
     badge: 'Plataformas Web & SaaS',
-    title: 'Creamos Experiencias Digitales de Alto Rendimiento',
-    description: 'Sitios corporativos y aplicaciones web ultrarrápidas con arquitectura React modular y diseño responsive.',
+    title: 'Experiencias Web de Alto Rendimiento Hechas a Medida',
+    description:
+      'Desarrollamos sitios corporativos, aplicaciones SaaS y cotizadores interactivos con arquitectura modular, diseño responsive y carga inmediata.',
     ctaText: 'Solicitar Cotización',
     ctaAction: scrollToContact,
-    tags: ['Sin Plantillas', 'Lighthouse 95+', 'SEO Avanzado', 'Core Web Vitals'],
+    tags: ['Sin Plantillas', 'React 19 & Vite', 'SEO Estructurado', 'Mobile-First'],
     themeColor: 'sky'
   },
   {
     id: 'web-2',
-    image: webDevBanner2,
-    mobileImage: webDevBanner2Mobile,
-    tabletImage: webDevBanner2Tablet,
-    badge: 'Stack Tecnológico',
-    title: 'Tecnología Que Conecta Ideas Con Resultados Reales',
-    description: 'Usamos las mejores tecnologías del mercado: React, Next.js, Vue, Node.js, Laravel y MySQL para la máxima estabilidad.',
-    ctaText: 'Consultar Tecnologías',
+    image: bannerArchitectureCloud,
+    badge: 'Ingeniería Full-Stack & Seguridad',
+    title: 'Arquitectura Robusta desde la Base de Datos hasta la Interfaz',
+    description:
+      'Implementamos APIs con Express y TypeScript, PostgreSQL con Drizzle ORM, validación estricta en servidor y control de acceso por roles.',
+    ctaText: 'Consultar Arquitectura',
     ctaAction: scrollToContact,
-    tags: ['React 18', 'Next.js', 'Node.js Core', 'Laravel API'],
-    themeColor: 'sky'
+    tags: ['TypeScript Estricto', 'PostgreSQL & Drizzle', 'Validación Zod', 'Protección OWASP'],
+    themeColor: 'indigo'
   },
   {
     id: 'web-3',
-    image: webDevBanner3,
-    mobileImage: webDevBanner3Mobile,
-    tabletImage: webDevBanner3Tablet,
-    badge: 'Presencia Digital 360°',
-    title: 'Llevamos Tu Presencia Digital Al Siguiente Nivel',
-    description: 'Diseño UI/UX atractivo, desarrollo escalable, optimización extrema de velocidad y soporte continuo.',
-    ctaText: 'Iniciar Mi Proyecto',
+    image: bannerNexphSaas,
+    badge: 'Caso Real · NexPH Colombia',
+    title: 'Pasarelas de Pago Locales y Sistemas Multi-Tenant Reales',
+    description:
+      'Integramos recaudo en COP con PSE, Nequi, Daviplata y Bre-B, validación de webhooks, idempotencia y conciliación contable auditable.',
+    ctaText: 'Hablar Sobre Mi Plataforma',
     ctaAction: scrollToContact,
-    tags: ['Diseño UI/UX', 'Mobile-First', 'Seguridad SSL', 'Soporte 24/7'],
-    themeColor: 'sky'
+    tags: ['Multi-Conjunto', 'Webhooks Firmados', 'Idempotencia', 'Cumplimiento Ley 1581'],
+    themeColor: 'amber'
   }
 ];
 
@@ -135,29 +103,27 @@ export const getWebDevSlides = (scrollToContact: () => void): CarouselSlide[] =>
 export const getAutomationSlides = (scrollToContact: () => void): CarouselSlide[] => [
   {
     id: 'auto-1',
-    image: autoBanner1,
-    mobileImage: autoBanner1Mobile,
-    tabletImage: autoBanner1Tablet,
-    badge: 'Motor n8n Enterprise',
-    title: 'Automatizamos Tus Procesos, Optimizamos Tu Éxito',
-    description: 'Conectamos tus formularios, bases de datos y herramientas comerciales en un flujo continuo y rápido.',
-    ctaText: 'Crear Mi Flujo',
+    image: bannerAutomationCloud,
+    badge: 'Orquestación n8n & APIs',
+    title: 'Conecta Tus Herramientas y Elimina el Trabajo Repetitivo',
+    description:
+      'Diseñamos pipelines entre formularios web, CRM, hojas de cálculo, correo transaccional y WhatsApp con monitoreo y manejo de errores.',
+    ctaText: 'Diseñar Mi Flujo',
     ctaAction: scrollToContact,
-    tags: ['Captura de Datos', 'Procesamiento IA', 'Almacenamiento', 'Notificaciones'],
+    tags: ['n8n Self-Hosted', 'Webhooks Seguros', 'Sincronización API', 'Alertas en Tiempo Real'],
     themeColor: 'emerald'
   },
   {
     id: 'auto-2',
-    image: autoBanner2,
-    mobileImage: autoBanner2Mobile,
-    tabletImage: autoBanner2Tablet,
-    badge: 'Workflows & Chatbots',
-    title: 'Automatizamos Hoy Para Que Tu Negocio Avance Siempre',
-    description: 'Diseñamos flujos inteligentes que eliminan lo repetitivo y te dan resultados desde el primer día.',
-    ctaText: 'Agendar Demostración',
+    image: bannerArchitectureCloud,
+    badge: 'Prospección & Envíos Automatizados',
+    title: 'Flujos Comerciales por Correo y WhatsApp con Trazabilidad',
+    description:
+      'Automatizamos envíos segmentados, páginas puente de apertura móvil a WhatsApp y registro en segundo plano de cada interacción de prospectos.',
+    ctaText: 'Agendar Diagnóstico',
     ctaAction: scrollToContact,
-    tags: ['WhatsApp Cloud API', 'Slack & Sheets', '98% Ejecuciones Exitosas', 'Ahorro 320h/mes'],
-    themeColor: 'emerald'
+    tags: ['WhatsApp Directo', 'Campañas Brevo', 'Google Apps Script', 'Trazabilidad por Lead'],
+    themeColor: 'sky'
   }
 ];
 
@@ -165,101 +131,94 @@ export const getAutomationSlides = (scrollToContact: () => void): CarouselSlide[
 export const getCrmSlides = (scrollToContact: () => void): CarouselSlide[] => [
   {
     id: 'crm-1',
-    image: crmBanner1,
-    mobileImage: crmBanner1Mobile,
-    tabletImage: crmBanner1Tablet,
-    badge: 'CRM Personalizado',
-    title: 'CRM Inteligente: Relaciones Que Impulsan Tu Negocio',
-    description: 'Gestiona clientes, oportunidades y equipos desde un solo lugar con total claridad y mejores decisiones.',
+    image: bannerCrmExecutive,
+    badge: 'CRM a Medida',
+    title: 'Control Total de Prospectos, Cotizaciones y Cierres',
+    description:
+      'Reemplaza hojas dispersas por un panel comercial diseñado para tu flujo real: etapas claras, seguimiento automático y métricas accionables.',
     ctaText: 'Solicitar Demo CRM',
     ctaAction: scrollToContact,
-    tags: ['Vista 360° Cliente', 'Funnel de Ventas', 'Cotizador PDF', 'Control de Roles'],
+    tags: ['Embudo Visual', 'Cotizador Interactivo', 'Historial por Cliente', 'Roles y Permisos'],
     themeColor: 'amber'
   },
   {
     id: 'crm-2',
-    image: crmBanner2,
-    mobileImage: crmBanner2Mobile,
-    tabletImage: crmBanner2Tablet,
-    badge: 'Plataforma Integrada',
-    title: 'Conecta, Gestiona y Haz Crecer Tu Empresa',
-    description: 'Una plataforma todo en uno para automatizar procesos comerciales y convertir oportunidades en resultados.',
-    ctaText: 'Probar CRM A Medida',
+    image: bannerAutomationCloud,
+    badge: 'Ecosistema Comercial Integrado',
+    title: 'Conecta Correo, WhatsApp y Operación en un Solo Lugar',
+    description:
+      'Integramos tu CRM con campañas de prospección, disparadores de seguimiento por WhatsApp y reportes listos para dirección.',
+    ctaText: 'Cotizar CRM a Medida',
     ctaAction: scrollToContact,
-    tags: ['Google Workspace', 'Microsoft 365', 'WhatsApp Integration', 'HubSpot / Slack'],
-    themeColor: 'amber'
+    tags: ['Envíos WhatsApp', 'Correo Corporativo', 'Reportes Exportables', 'Soporte Directo'],
+    themeColor: 'emerald'
   }
 ];
 
 // 5. PROJECTS PAGE CAROUSEL SLIDES
 export const getProjectsSlides = (scrollToContact: () => void): CarouselSlide[] => [
   {
-    id: 'proj-slide-1',
-    image: webDevBanner1,
-    mobileImage: webDevBanner1Mobile,
-    tabletImage: webDevBanner1Tablet,
-    badge: 'Portafolio de Ingeniería',
-    title: 'Proyectos Desarrollados para Empresas de Alto Rendimiento',
-    description: 'Explora nuestra galería de soluciones reales: portales web, workflows automatizados con n8n y sistemas CRM personalizados.',
-    ctaText: 'Solicitar Mi Proyecto',
+    id: 'proj-slide-nexph',
+    image: bannerNexphSaas,
+    badge: 'Proyecto Estrella · SaaS',
+    title: 'NexPH y Soluciones Reales Construidas para Producción',
+    description:
+      'Explora nuestro portafolio verificado con demos interactivas: plataformas SaaS, CRM de prospección, cotizadores web, logística y POS.',
+    ctaText: 'Cotizar un Proyecto Similar',
     ctaAction: scrollToContact,
-    tags: ['Desarrollo Web', 'Automatización n8n', 'Sistemas CRM', 'Demos Interactivas'],
-    themeColor: 'purple'
+    tags: ['NexPH Propiedad Horizontal', 'CRM Prospección', 'RemodelacionesYa', 'CargoFlow & POS'],
+    themeColor: 'amber'
   },
   {
-    id: 'proj-slide-2',
-    image: autoBanner1,
-    mobileImage: autoBanner1Mobile,
-    tabletImage: autoBanner1Tablet,
-    badge: 'Flujos & Automatizaciones',
-    title: 'Workflows Inteligentes e Integraciones 24/7',
-    description: 'Procesos de negocio automatizados con WhatsApp Cloud API, n8n y modelos de inteligencia artificial.',
-    ctaText: 'Ver Automatizaciones',
+    id: 'proj-slide-auto',
+    image: bannerAutomationCloud,
+    badge: 'Automatización Comercial',
+    title: 'Sistemas de Prospección y Flujos Conectados a WhatsApp',
+    description:
+      'Arquitecturas prácticas que unen CRM, correo corporativo y redirección inteligente a WhatsApp para acelerar respuestas comerciales.',
+    ctaText: 'Solicitar Flujo a Medida',
     ctaAction: scrollToContact,
-    tags: ['WhatsApp Cloud API', 'Ahorro 320h/mes', 'n8n Workflows', 'OCR Inteligente'],
+    tags: ['CRM & Brevo', 'Puente WhatsApp', 'n8n & APIs', 'Registro de Clics'],
     themeColor: 'emerald'
   },
   {
-    id: 'proj-slide-3',
-    image: crmBanner1,
-    mobileImage: crmBanner1Mobile,
-    tabletImage: crmBanner1Tablet,
-    badge: 'Plataformas CRM A Medida',
-    title: 'CRM y Paneles de Control Comercial Personalizados',
-    description: 'Pipelines Kanban interactivos, cotizadores en tiempo real y gestión operativa eficiente para empresas.',
-    ctaText: 'Probar Demos CRM',
+    id: 'proj-slide-arch',
+    image: bannerWebSaas,
+    badge: 'Software Empresarial',
+    title: 'Ingeniería Enfocada en Seguridad, Claridad y Escalabilidad',
+    description:
+      'Cada sistema se entrega con código mantenible, control de permisos por rol y experiencia optimizada para escritorio y móvil.',
+    ctaText: 'Hablar Con Ingeniería',
     ctaAction: scrollToContact,
-    tags: ['Tableros Kanban', 'Facturación PDF', 'Logística & Fletes', 'Métricas KPI'],
-    themeColor: 'amber'
+    tags: ['Demos Interactivas', 'Código Propietario', 'Seguridad Aplicada', 'Despliegue Cloud'],
+    themeColor: 'purple'
   }
 ];
 
-// 6. SOBRE MI / NOSOTROS CAROUSEL SLIDES
+// 6. SOBRE MI / NOSOTROS CAROUSEL SLIDES (variant="banner", 100% ancho panorámico)
 export const getSobreMiSlides = (scrollToContact: () => void): CarouselSlide[] => [
   {
     id: 'sobre-1',
-    image: sobreMiBanner1,
-    mobileImage: sobreMiBanner1Mobile,
-    tabletImage: sobreMiBanner1Tablet,
-    badge: 'Des-Tec Equipo',
-    title: 'Desarrollo y Tecnología Sin Compromisos',
-    description: 'Equipo senior apasionado por crear arquitectura de software limpia, ultrarrápida y enfocada en conversión.',
-    ctaText: 'Conocer Nuestro Enfoque',
+    image: bannerNosotrosStudio,
+    badge: 'Sobre Des-Tec · Ingeniería Senior',
+    title: 'Desarrollo y Tecnología Sin Plantillas ni Atajos',
+    description:
+      'Diseñamos y construimos plataformas web, sistemas CRM y automatizaciones desde cero con foco en seguridad, velocidad y resultados comerciales.',
+    ctaText: 'Conversar Sobre Tu Proyecto',
     ctaAction: scrollToContact,
-    tags: ['Código Artesanal', 'Ecosistema Laravel/React', 'n8n Workflows', 'Despliegues Cloud'],
+    tags: ['React 19 & TypeScript', 'Express & PostgreSQL', 'Automatización n8n', 'Seguridad by Design'],
     themeColor: 'purple'
   },
   {
     id: 'sobre-2',
-    image: webDevBanner2,
-    mobileImage: webDevBanner2Mobile,
-    tabletImage: webDevBanner2Tablet,
-    badge: 'Especialidades',
-    title: 'Ingeniería de Software de Alto Nivel',
-    description: 'Construimos cada línea de código a medida sin depender de plantillas lentas ni plugins inseguros.',
-    ctaText: 'Hablar Con Nosotros',
+    image: bannerArchitectureCloud,
+    badge: 'Arquitectura & Seguridad',
+    title: 'Software Preparado para Crecer con Tu Operación',
+    description:
+      'Aplicamos buenas prácticas de control de acceso por rol, validación en servidor, despliegues confiables y soporte cercano en cada entrega.',
+    ctaText: 'Agendar Asesoría Técnica',
     ctaAction: scrollToContact,
-    tags: ['Optimización CRO', 'Seguridad SSL/WAF', 'SLA Garantizado', 'Escalabilidad'],
-    themeColor: 'purple'
+    tags: ['Código Mantenible', 'Control de Roles RBAC', 'Integración de Pagos', 'Soporte Directo'],
+    themeColor: 'sky'
   }
 ];

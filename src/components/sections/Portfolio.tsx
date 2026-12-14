@@ -120,7 +120,7 @@ export default function Portfolio({
       category: 'web',
       tags: ['React', 'QrCode', 'Tailwind', 'MySQL'],
       icon: QrCode,
-      liveAppType: 'cargoflow', // Mapped project or custom
+      liveAppType: 'restaurant', // Enlaza con la demo integrada de Restaurant POS
       component: <RestaurantQrDemo />
     }
   ];
@@ -197,13 +197,22 @@ export default function Portfolio({
           </motion.p>
         </div>
 
-        {/* INDICATORS STATS BOARD */}
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-16">
-          <AnimatedCounter value={45} label="Proyectos desarrollados" suffix="+" />
-          <AnimatedCounter value={32} label="Clientes atendidos" suffix="+" />
-          <AnimatedCounter value={150000} label="Automatizaciones creadas" suffix="+" />
-          <AnimatedCounter value={12000} label="Horas ahorradas" suffix="h+" />
-          <AnimatedCounter value={80} label="APIs integradas" suffix="+" />
+        {/* FRANJA DE GARANTÍAS COMPROBABLES (sin contadores inflados) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
+          {[
+            { title: '5 Sistemas Probables', detail: 'NexPH, CRM WhatsApp, RemodelacionesYa, CargoFlow y POS' },
+            { title: 'Código 100% Propio', detail: 'React 19, TypeScript, Express y PostgreSQL sin plantillas' },
+            { title: 'Pagos & Canales Reales', detail: 'PSE, Nequi, Daviplata, Bre-B, Brevo API y WhatsApp' },
+            { title: 'Privacidad Protegida', detail: 'Entornos simulados con criterios de seguridad OWASP' }
+          ].map((item) => (
+            <div
+              key={item.title}
+              className="bg-slate-900 border border-slate-800 rounded-2xl p-5 text-left space-y-1"
+            >
+              <div className="text-sm font-display font-bold text-white">{item.title}</div>
+              <p className="text-xs text-slate-300 leading-relaxed">{item.detail}</p>
+            </div>
+          ))}
         </div>
 
         {/* Category Tabs Filter */}

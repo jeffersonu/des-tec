@@ -8,6 +8,7 @@ import {
 import { motion, AnimatePresence } from 'motion/react';
 import { PortfolioProject } from '../../types';
 import PendingIntegrationView from '../../demos/PendingIntegrationView';
+import NexPHDemo from '../portfolio/NexPHDemo';
 
 interface PortfolioModalProps {
   project: PortfolioProject;
@@ -483,35 +484,26 @@ export default function PortfolioModal({ project, onClose }: PortfolioModalProps
               <RotateCw className="w-3.5 h-3.5 cursor-pointer hover:text-gray-700" onClick={() => setActiveTab('dashboard')} />
             </div>
 
-            {/* Local Source / Repository address bar */}
+            {/* Barra de dirección del entorno interactivo */}
             <div className="flex-1 bg-white border border-[#D1D1D6] rounded px-3 py-1 flex items-center space-x-2 text-gray-600 text-[11px] overflow-hidden">
               <div className="flex items-center space-x-1 shrink-0">
-                <FolderGit2 className="w-3.5 h-3.5 text-violet-600" />
-                <span className="text-violet-700 font-bold font-mono">Local Workspace</span>
+                <Lock className="w-3.5 h-3.5 text-emerald-600" />
+                <span className="text-slate-700 font-semibold">Entorno Interactivo</span>
                 <span className="text-gray-300">|</span>
               </div>
               
               <span className="text-gray-800 font-mono truncate">
-                {project.isIntegrated !== false
-                  ? `local://${project.sourcePath || `src/demos/${project.id}`}/${activeTab}`
-                  : `github.com/des-tec/${project.id}.git`}
+                {`https://${project.sourcePath || 'demo.des-tec.co'}`}
               </span>
 
-              {project.isIntegrated !== false ? (
-                <span className="ml-auto shrink-0 bg-emerald-100 text-emerald-800 border border-emerald-300 text-[9px] font-mono font-bold px-1.5 py-0.5 rounded">
-                  Código Fuente Integrado
-                </span>
-              ) : (
-                <span className="ml-auto shrink-0 bg-amber-100 text-amber-800 border border-amber-300 text-[9px] font-mono font-bold px-1.5 py-0.5 rounded">
-                  Pendiente de Código
-                </span>
-              )}
+              <span className="ml-auto shrink-0 text-[10px] font-medium text-slate-600 whitespace-nowrap">
+                {project.statusLabel || 'Demo Funcional'}
+              </span>
             </div>
 
             <div className="flex items-center space-x-2 text-gray-500 shrink-0">
-              <Settings className="w-3.5 h-3.5 cursor-pointer hover:text-gray-800" />
-              <div className="w-5 h-5 rounded-full bg-[#E5E5EA] border border-gray-300 text-gray-700 text-[9px] font-bold flex items-center justify-center">
-                DEV
+              <div className="px-2 py-0.5 rounded bg-[#E5E5EA] border border-gray-300 text-gray-700 text-[9px] font-bold">
+                DES-TEC
               </div>
             </div>
           </div>
@@ -521,6 +513,8 @@ export default function PortfolioModal({ project, onClose }: PortfolioModalProps
         <div id="browser-viewport" className="flex-1 flex overflow-hidden bg-[#FAFAFC] text-[var(--color-text)]">
           {project.isIntegrated === false || project.liveAppType === 'pending' ? (
             <PendingIntegrationView project={project} onClose={onClose} />
+          ) : project.liveAppType === 'nexph' || project.id === 'proj-nexph' ? (
+            <NexPHDemo />
           ) : project.liveAppType === 'remodelacionesya' || project.id === 'proj-remodelacionesya' ? (
             <div className="w-full h-full bg-white relative flex flex-col overflow-hidden">
               <iframe
@@ -529,7 +523,7 @@ export default function PortfolioModal({ project, onClose }: PortfolioModalProps
                 title={project.title}
               />
             </div>
-          ) : project.liveAppType === 'cargoflow' || project.id === 'proj-financial' ? (
+          ) : project.liveAppType === 'cargoflow' || project.id === 'proj-cargoflow' || project.id === 'proj-financial' ? (
             <div className="w-full h-full bg-white relative flex flex-col overflow-hidden">
               <iframe
                 src="/demos/cargoflow/index.html"
@@ -537,7 +531,7 @@ export default function PortfolioModal({ project, onClose }: PortfolioModalProps
                 title={project.title}
               />
             </div>
-          ) : (project.liveAppType as string) === 'restaurant' || project.id === 'proj-nexustech' ? (
+          ) : (project.liveAppType as string) === 'restaurant' || project.id === 'proj-restaurant-pos' || project.id === 'proj-nexustech' ? (
             <div className="w-full h-full bg-white relative flex flex-col overflow-hidden">
               <iframe
                 src="/demos/restaurant/index.html"

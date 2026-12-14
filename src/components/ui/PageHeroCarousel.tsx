@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { ChevronLeft, ChevronRight, Sparkles, CheckCircle2 } from 'lucide-react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
 
 export interface CarouselSlide {
   id: string;
@@ -19,155 +19,190 @@ export interface CarouselSlide {
 
 interface PageHeroCarouselProps {
   slides: CarouselSlide[];
-  autoPlayInterval?: number; // In milliseconds, default 5000ms (5 seconds)
+  autoPlayInterval?: number; // En milisegundos, por defecto 6000ms
+  variant?: 'hero' | 'banner'; // 'hero' para encabezado superior (h1), 'banner' para franja interna (h2)
   className?: string;
 }
 
 export default function PageHeroCarousel({
   slides,
-  autoPlayInterval = 5000, // 5s is the ideal duration for lively, automatic hero rotation
+  autoPlayInterval = 6000,
+  variant = 'hero',
   className = ''
 }: PageHeroCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const [isPaused, setIsPaused] = useState(false);
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  const shouldReduceMotion = useReducedMotion();
 
-  // Touch swipe support for smartphone users
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const touchStartX = useRef<number | null>(null);
+  const touchStartY = useRef<number | null>(null);
   const touchEndX = useRef<number | null>(null);
+  const touchEndY = useRef<number | null>(null);
 
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.targetTouches[0].clientX;
-  };
+  const slideCount = slides?.length || 0;
+  const safeIndex = slideCount > 0 ? currentIndex % slideCount : 0;
+  const currentSlide = slides[safeIndex];
 
-  const handleTouchMove = (e: React.TouchEvent) => {
-    touchEndX.current = e.targetTouches[0].clientX;
-  };
-
-  const handleTouchEnd = () => {
-    if (!touchStartX.current || !touchEndX.current) return;
-    const distance = touchStartX.current - touchEndX.current;
-    if (distance > 45) {
-      handleNext();
-    } else if (distance < -45) {
-      handlePrev();
-    }
-    touchStartX.current = null;
-    touchEndX.current = null;
-  };
-
-  // Helper to start or restart the continuous automatic rotation timer
-  const startAutoTimer = () => {
+  // Reinicia el intervalo automático solo cuando hay más de una diapositiva y no está pausado
+  const startAutoTimer = useCallback(() => {
     if (timerRef.current) clearInterval(timerRef.current);
-    if (!slides || slides.length <= 1) return;
+    if (slideCount <= 1 || isPaused) return;
 
     timerRef.current = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % slides.length);
+      setCurrentIndex((prev) => (prev + 1) % slideCount);
     }, autoPlayInterval);
-  };
+  }, [slideCount, autoPlayInterval, isPaused]);
 
-  // Start continuous auto-advance on mount and whenever slides or interval changes
   useEffect(() => {
     startAutoTimer();
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [slides.length, autoPlayInterval]);
+  }, [startAutoTimer]);
 
-  const handleNext = () => {
-    setCurrentIndex((prev) => (prev + 1) % slides.length);
-    startAutoTimer(); // restart countdown so user has full interval after manual interaction
-  };
-
-  const handlePrev = () => {
-    setCurrentIndex((prev) => (prev - 1 + slides.length) % slides.length);
+  const handleNext = useCallback(() => {
+    if (slideCount <= 1) return;
+    setCurrentIndex((prev) => (prev + 1) % slideCount);
     startAutoTimer();
-  };
+  }, [slideCount, startAutoTimer]);
 
-  const goToSlide = (idx: number) => {
-    setCurrentIndex(idx);
+  const handlePrev = useCallback(() => {
+    if (slideCount <= 1) return;
+    setCurrentIndex((prev) => (prev - 1 + slideCount) % slideCount);
     startAutoTimer();
+  }, [slideCount, startAutoTimer]);
+
+  // Soporte táctil horizontal sin interferir con el scroll vertical del navegador móvil
+  const handleTouchStart = (e: React.TouchEvent) => {
+    const touch = e.targetTouches[0];
+    touchStartX.current = touch.clientX;
+    touchStartY.current = touch.clientY;
+    touchEndX.current = null;
+    touchEndY.current = null;
   };
 
-  const currentSlide = slides[currentIndex] || slides[0];
+  const handleTouchMove = (e: React.TouchEvent) => {
+    const touch = e.targetTouches[0];
+    touchEndX.current = touch.clientX;
+    touchEndY.current = touch.clientY;
+  };
 
-  // Soft cross-fade variant optimized for performance across devices
+  const handleTouchEnd = () => {
+    if (
+      touchStartX.current === null ||
+      touchEndX.current === null ||
+      touchStartY.current === null ||
+      touchEndY.current === null
+    ) {
+      return;
+    }
+
+    const deltaX = touchStartX.current - touchEndX.current;
+    const deltaY = touchStartY.current - touchEndY.current;
+
+    if (Math.abs(deltaX) > 45 && Math.abs(deltaX) > Math.abs(deltaY)) {
+      if (deltaX > 0) {
+        handleNext();
+      } else {
+        handlePrev();
+      }
+    }
+
+    touchStartX.current = null;
+    touchStartY.current = null;
+    touchEndX.current = null;
+    touchEndY.current = null;
+  };
+
+  if (!currentSlide) return null;
+
+  // Transiciones aceleradas por GPU (únicamente opacity y transform) respetando prefers-reduced-motion
   const slideVariants = {
     enter: {
       opacity: 0,
-      scale: 1.03,
-      filter: 'blur(3px)'
+      scale: shouldReduceMotion ? 1 : 1.025
     },
     center: {
       opacity: 1,
       scale: 1,
-      filter: 'blur(0px)',
       transition: {
-        opacity: { duration: 0.8, ease: [0.4, 0.0, 0.2, 1] as const },
-        scale: { duration: 1.1, ease: [0.4, 0.0, 0.2, 1] as const },
-        filter: { duration: 0.6 }
+        opacity: { duration: shouldReduceMotion ? 0.2 : 0.65, ease: [0.22, 1, 0.36, 1] as const },
+        scale: { duration: shouldReduceMotion ? 0.2 : 0.9, ease: [0.22, 1, 0.36, 1] as const }
       }
     },
     exit: {
       opacity: 0,
-      scale: 0.98,
-      filter: 'blur(2px)',
+      scale: shouldReduceMotion ? 1 : 0.99,
       transition: {
-        opacity: { duration: 0.6, ease: [0.4, 0.0, 0.2, 1] as const },
-        scale: { duration: 0.7 },
-        filter: { duration: 0.4 }
+        opacity: { duration: shouldReduceMotion ? 0.15 : 0.45, ease: [0.22, 1, 0.36, 1] as const },
+        scale: { duration: shouldReduceMotion ? 0.15 : 0.5 }
       }
     }
   };
 
-  // Theme color maps for badges & accents
   const themeStyles = {
     sky: {
-      badgeBg: 'bg-sky-500/15 border-sky-400/30 text-sky-300',
-      activeDot: 'bg-sky-400 w-8',
-      buttonBg: 'from-sky-500 via-blue-600 to-cyan-500 text-slate-950 shadow-sky-500/30',
-      tagBg: 'bg-sky-950/70 border-sky-400/30 text-sky-200',
-      progressBar: 'bg-sky-400'
+      eyebrowBar: 'bg-sky-400',
+      eyebrowText: 'text-sky-300',
+      buttonBg: 'bg-sky-400 hover:bg-sky-300 text-slate-950 focus-visible:ring-sky-300'
     },
     emerald: {
-      badgeBg: 'bg-emerald-500/15 border-emerald-400/30 text-emerald-300',
-      activeDot: 'bg-emerald-400 w-8',
-      buttonBg: 'from-emerald-500 via-teal-600 to-green-500 text-slate-950 shadow-emerald-500/30',
-      tagBg: 'bg-emerald-950/70 border-emerald-400/30 text-emerald-200',
-      progressBar: 'bg-emerald-400'
+      eyebrowBar: 'bg-emerald-400',
+      eyebrowText: 'text-emerald-300',
+      buttonBg: 'bg-emerald-400 hover:bg-emerald-300 text-slate-950 focus-visible:ring-emerald-300'
     },
     amber: {
-      badgeBg: 'bg-amber-500/15 border-amber-400/30 text-amber-300',
-      activeDot: 'bg-amber-400 w-8',
-      buttonBg: 'from-amber-500 via-orange-600 to-yellow-500 text-slate-950 shadow-amber-500/30',
-      tagBg: 'bg-amber-950/70 border-amber-400/30 text-amber-200',
-      progressBar: 'bg-amber-400'
+      eyebrowBar: 'bg-amber-400',
+      eyebrowText: 'text-amber-300',
+      buttonBg: 'bg-amber-400 hover:bg-amber-300 text-slate-950 focus-visible:ring-amber-300'
     },
     purple: {
-      badgeBg: 'bg-purple-500/15 border-purple-400/30 text-purple-300',
-      activeDot: 'bg-purple-400 w-8',
-      buttonBg: 'from-purple-500 via-indigo-600 to-cyan-500 text-white shadow-purple-500/30',
-      tagBg: 'bg-purple-950/70 border-purple-400/30 text-purple-200',
-      progressBar: 'bg-purple-400'
+      eyebrowBar: 'bg-violet-400',
+      eyebrowText: 'text-violet-300',
+      buttonBg: 'bg-violet-500 hover:bg-violet-400 text-white focus-visible:ring-violet-300'
     },
     indigo: {
-      badgeBg: 'bg-indigo-500/15 border-indigo-400/30 text-indigo-300',
-      activeDot: 'bg-indigo-400 w-8',
-      buttonBg: 'from-indigo-500 via-purple-600 to-blue-500 text-white shadow-indigo-500/30',
-      tagBg: 'bg-indigo-950/70 border-indigo-400/30 text-indigo-200',
-      progressBar: 'bg-indigo-400'
+      eyebrowBar: 'bg-indigo-400',
+      eyebrowText: 'text-indigo-300',
+      buttonBg: 'bg-indigo-500 hover:bg-indigo-400 text-white focus-visible:ring-indigo-300'
     }
   };
 
   const style = themeStyles[currentSlide.themeColor || 'sky'];
+  const isBanner = variant === 'banner';
+
+  // Proporciones panorámicas reales: hero superior equilibrado vs. franja de sección compacta
+  const heightClasses = isBanner
+    ? 'min-h-[430px] sm:min-h-[470px] sm:h-[490px] lg:h-[530px] xl:h-[560px]'
+    : 'min-h-[540px] h-[78dvh] sm:min-h-[580px] sm:h-[74vh] lg:min-h-[620px] lg:h-[78vh] lg:max-h-[760px]';
+
+  const contentPaddingClasses = isBanner
+    ? 'py-14 sm:py-16 lg:py-20'
+    : 'pt-24 sm:pt-28 lg:pt-32 pb-14 sm:pb-16';
+
+  const titleClasses = isBanner
+    ? 'text-[clamp(1.75rem,3.2vw,3rem)] font-display font-black text-white tracking-tight leading-[1.12] [text-wrap:balance]'
+    : 'text-[clamp(2rem,4vw,3.65rem)] font-display font-black text-white tracking-tight leading-[1.08] [text-wrap:balance]';
+
+  const hasImageError = Boolean(failedImages[currentSlide.id]);
 
   return (
-    <section
+    <div
+      role="region"
+      aria-roledescription="carrusel"
+      aria-label={isBanner ? 'Enfoque de ingeniería Des-Tec' : 'Destacados principales de Des-Tec'}
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
-      className={`relative w-full min-h-[580px] h-[86dvh] sm:min-h-[640px] sm:h-[82vh] lg:min-h-[720px] lg:h-screen lg:max-h-[920px] bg-slate-950 overflow-hidden select-none group ${className}`}
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocus={() => setIsPaused(true)}
+      onBlur={() => setIsPaused(false)}
+      className={`relative w-full ${heightClasses} bg-slate-950 overflow-hidden select-none group ${className}`}
     >
-      {/* RESPONSIVE FULL-BLEED SLIDE BACKGROUND WITH <picture> ART DIRECTION */}
+      {/* FONDO PANORÁMICO 100% FULL-BLEED */}
       <AnimatePresence initial={false}>
         <motion.div
           key={currentSlide.id}
@@ -177,186 +212,153 @@ export default function PageHeroCarousel({
           exit="exit"
           className="absolute inset-0 w-full h-full overflow-hidden"
         >
-          <picture className="w-full h-full block">
-            {/* Smartphone screen (< 640px): Dedicated vertical portrait framing (9:16) */}
-            {currentSlide.mobileImage && (
-              <source
-                media="(max-width: 639px)"
-                srcSet={currentSlide.mobileImage}
+          {!hasImageError ? (
+            <picture className="w-full h-full block">
+              {currentSlide.mobileImage && (
+                <source media="(max-width: 639px)" srcSet={currentSlide.mobileImage} />
+              )}
+              {currentSlide.tabletImage && (
+                <source media="(max-width: 1023px)" srcSet={currentSlide.tabletImage} />
+              )}
+              <img
+                src={currentSlide.image}
+                alt={currentSlide.title}
+                onError={() =>
+                  setFailedImages((prev) => ({
+                    ...prev,
+                    [currentSlide.id]: true
+                  }))
+                }
+                className="w-full h-full object-cover object-center lg:object-right select-none"
+                referrerPolicy="no-referrer"
+                draggable={false}
               />
-            )}
-            {/* Tablet screen (640px - 1023px): Balanced tablet framing (4:3) */}
-            {currentSlide.tabletImage && (
-              <source
-                media="(max-width: 1023px)"
-                srcSet={currentSlide.tabletImage}
-              />
-            )}
-            {/* PC / Desktop (>= 1024px): 16:9 widescreen cinematic framing */}
-            <img
-              src={currentSlide.image}
-              alt={currentSlide.title}
-              className="w-full h-full object-cover object-bottom sm:object-center transition-all duration-700 select-none"
-              referrerPolicy="no-referrer"
-              draggable={false}
-            />
-          </picture>
+            </picture>
+          ) : (
+            /* Respaldo limpio si alguna imagen no logra cargarse */
+            <div className="w-full h-full bg-slate-950 bg-[radial-gradient(rgba(148,163,184,0.16)_1px,transparent_1px)] [background-size:28px_28px]" />
+          )}
 
-          {/* Adaptive Legibility Overlays */}
-          {/* Mobile / Tablet vertical gradient */}
-          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/90 via-slate-950/40 to-slate-950/95 pointer-events-none sm:hidden" />
-          
-          {/* Desktop horizontal gradient */}
-          <div className="hidden sm:block absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/60 to-transparent w-full lg:w-3/5 pointer-events-none" />
-          <div className="hidden sm:block absolute inset-0 bg-gradient-to-b from-slate-950/80 via-transparent to-slate-950/90 pointer-events-none" />
+          {/* Scrim direccional para garantizar contraste AA+ sin opacar el motivo visual derecho */}
+          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/88 via-slate-950/65 to-slate-950/92 pointer-events-none sm:hidden" />
+          <div className="hidden sm:block absolute inset-0 bg-gradient-to-r from-slate-950/92 via-slate-950/68 to-slate-950/15 pointer-events-none" />
+          <div className="hidden sm:block absolute inset-0 bg-gradient-to-b from-slate-950/50 via-transparent to-slate-950/70 pointer-events-none" />
         </motion.div>
       </AnimatePresence>
 
-      {/* CENTERED / RESPONSIVE CONTENT OVERLAY CONTAINER */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex flex-col justify-start sm:justify-center items-start pt-20 sm:pt-28 lg:pt-32 pb-24 sm:pb-20 pointer-events-none">
-        <div className="max-w-3xl space-y-3 sm:space-y-4 md:space-y-5 pointer-events-auto">
+      {/* CONTENIDO EDITORIAL HTML ALINEADO AL CONTENEDOR PRINCIPAL */}
+      <div
+        className={`relative z-10 max-w-7xl mx-auto px-14 sm:px-16 lg:px-14 h-full flex flex-col justify-center items-start ${contentPaddingClasses} pointer-events-none`}
+      >
+        <div className="max-w-2xl space-y-4 sm:space-y-5 pointer-events-auto">
+          {/* Eyebrow editorial limpio (sin cápsulas ni iconos decorativos) */}
           {currentSlide.badge && (
             <motion.div
-              key={`badge-${currentSlide.id}`}
-              initial={{ opacity: 0, y: 12 }}
+              key={`eyebrow-${currentSlide.id}`}
+              initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1, duration: 0.4 }}
-              className={`inline-flex items-center space-x-2 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-mono font-bold tracking-wider uppercase border ${style.badgeBg} backdrop-blur-md shadow-lg`}
+              transition={{ delay: 0.08, duration: 0.35 }}
+              className="flex items-center gap-3"
             >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>{currentSlide.badge}</span>
+              <span className={`inline-block w-7 h-[2px] ${style.eyebrowBar}`} aria-hidden="true" />
+              <span className={`text-xs font-mono font-semibold tracking-[0.14em] uppercase ${style.eyebrowText}`}>
+                {currentSlide.badge}
+              </span>
             </motion.div>
           )}
 
-          <motion.h1
-            key={`title-${currentSlide.id}`}
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.18, duration: 0.5 }}
-            className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-black text-white tracking-tight leading-[1.12] drop-shadow-xl"
-          >
-            {currentSlide.title}
-          </motion.h1>
+          {/* Jerarquía semántica: h1 para el Hero de página, h2 para banner interno (Nosotros) */}
+          {isBanner ? (
+            <motion.h2
+              key={`title-${currentSlide.id}`}
+              initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.14, duration: 0.45 }}
+              className={titleClasses}
+            >
+              {currentSlide.title}
+            </motion.h2>
+          ) : (
+            <motion.h1
+              key={`title-${currentSlide.id}`}
+              initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.14, duration: 0.45 }}
+              className={titleClasses}
+            >
+              {currentSlide.title}
+            </motion.h1>
+          )}
 
           {currentSlide.description && (
             <motion.p
               key={`desc-${currentSlide.id}`}
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.25, duration: 0.5 }}
-              className="text-xs sm:text-sm md:text-base text-slate-200 font-sans leading-relaxed max-w-2xl drop-shadow-md"
+              transition={{ delay: 0.2, duration: 0.45 }}
+              className="text-sm sm:text-base md:text-[17px] text-slate-200/95 font-sans leading-relaxed max-w-xl"
             >
               {currentSlide.description}
             </motion.p>
           )}
 
-          {/* Tags / Badges */}
+          {/* Metadatos tipográficos sobrios separados por middots en lugar de pilas de cápsulas */}
           {currentSlide.tags && currentSlide.tags.length > 0 && (
-            <motion.div
-              key={`tags-${currentSlide.id}`}
-              initial={{ opacity: 0, y: 15 }}
+            <motion.p
+              key={`meta-${currentSlide.id}`}
+              initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.32, duration: 0.5 }}
-              className="flex flex-wrap gap-1.5 sm:gap-2 pt-0.5"
+              transition={{ delay: 0.26, duration: 0.4 }}
+              className="text-xs sm:text-[13px] font-mono text-slate-300/90 tracking-wide leading-relaxed"
             >
-              {currentSlide.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className={`inline-flex items-center space-x-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-xl text-[10px] sm:text-xs font-mono border backdrop-blur-md ${style.tagBg}`}
-                >
-                  <CheckCircle2 className="w-3 h-3 text-white/90" />
-                  <span>{tag}</span>
-                </span>
-              ))}
-            </motion.div>
+              {currentSlide.tags.join('  ·  ')}
+            </motion.p>
           )}
 
-          {/* CTA Action Button */}
+          {/* Único CTA principal por diapositiva */}
           {currentSlide.ctaText && currentSlide.ctaAction && (
             <motion.div
               key={`cta-${currentSlide.id}`}
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.5 }}
-              className="pt-2 sm:pt-3"
+              transition={{ delay: 0.32, duration: 0.45 }}
+              className="pt-1 sm:pt-2"
             >
               <button
+                type="button"
                 onClick={currentSlide.ctaAction}
-                className={`px-6 sm:px-8 py-3 sm:py-3.5 rounded-2xl font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center text-center cursor-pointer bg-gradient-to-r ${style.buttonBg} hover:opacity-95 transition-all shadow-xl hover:scale-[1.03] active:scale-[0.98]`}
+                className={`inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider cursor-pointer transition-colors shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 ${style.buttonBg}`}
               >
                 <span>{currentSlide.ctaText}</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
             </motion.div>
           )}
         </div>
       </div>
 
-      {/* LATERAL DESKTOP/TABLET NAVIGATION ARROWS (Hidden on mobile to never overlap text) */}
-      <button
-        onClick={handlePrev}
-        aria-label="Anterior diapositiva"
-        className="hidden sm:flex absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-slate-950/50 hover:bg-slate-900/90 border border-white/20 text-white items-center justify-center backdrop-blur-md opacity-80 hover:opacity-100 transition-all cursor-pointer hover:scale-110 active:scale-95 shadow-2xl"
-      >
-        <ChevronLeft className="w-6 h-6 sm:w-7 sm:h-7" />
-      </button>
-
-      <button
-        onClick={handleNext}
-        aria-label="Siguiente diapositiva"
-        className="hidden sm:flex absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-slate-950/50 hover:bg-slate-900/90 border border-white/20 text-white items-center justify-center backdrop-blur-md opacity-80 hover:opacity-100 transition-all cursor-pointer hover:scale-110 active:scale-95 shadow-2xl"
-      >
-        <ChevronRight className="w-6 h-6 sm:w-7 sm:h-7" />
-      </button>
-
-      {/* BOTTOM CONTROL BAR: Responsive for Mobile thumbs, Tablets, and PC */}
-      <div className="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 sm:left-auto sm:right-8 sm:translate-x-0 z-20 flex flex-col items-center gap-2">
-        {/* Visual Animated Progress Bar indicating automatic advance countdown */}
-        <div className="w-28 sm:w-36 h-1 bg-white/20 rounded-full overflow-hidden backdrop-blur-sm">
-          <motion.div
-            key={`progress-${currentIndex}`}
-            initial={{ width: '0%' }}
-            animate={{ width: '100%' }}
-            transition={{ duration: autoPlayInterval / 1000, ease: 'linear' }}
-            className={`h-full rounded-full ${style.progressBar}`}
-          />
-        </div>
-
-        <div className="flex items-center space-x-3 bg-slate-950/75 border border-white/15 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full backdrop-blur-md shadow-2xl">
-          {/* Mobile touch prev button */}
+      {/* ÚNICOS CONTROLES: FLECHAS LATERALES CIRCULARES A LOS COSTADOS */}
+      {slideCount > 1 && (
+        <>
           <button
+            type="button"
             onClick={handlePrev}
-            aria-label="Anterior"
-            className="p-1 sm:p-1.5 rounded-full hover:bg-white/10 text-white/80 hover:text-white transition-all cursor-pointer active:scale-90"
+            aria-label="Diapositiva anterior"
+            className="flex absolute left-2.5 sm:left-4 lg:left-6 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-slate-950/65 hover:bg-slate-900/90 border border-white/15 text-white items-center justify-center backdrop-blur-md opacity-85 hover:opacity-100 transition-opacity cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
           >
-            <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
+            <ChevronLeft className="w-5 h-5" aria-hidden="true" />
           </button>
 
-          {/* Slide Dots / Indicators */}
-          <div className="flex items-center space-x-1.5 sm:space-x-2 px-1">
-            {slides.map((slide, idx) => (
-              <button
-                key={slide.id}
-                onClick={() => goToSlide(idx)}
-                aria-label={`Ir a diapositiva ${idx + 1}`}
-                className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                  idx === currentIndex
-                    ? `${style.activeDot} bg-white shadow-sm`
-                    : 'w-2 bg-white/30 hover:bg-white/60'
-                }`}
-              />
-            ))}
-          </div>
-
-          {/* Mobile touch next button */}
           <button
+            type="button"
             onClick={handleNext}
-            aria-label="Siguiente"
-            className="p-1 sm:p-1.5 rounded-full hover:bg-white/10 text-white/80 hover:text-white transition-all cursor-pointer active:scale-90"
+            aria-label="Siguiente diapositiva"
+            className="flex absolute right-2.5 sm:right-4 lg:right-6 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-slate-950/65 hover:bg-slate-900/90 border border-white/15 text-white items-center justify-center backdrop-blur-md opacity-85 hover:opacity-100 transition-opacity cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
           >
-            <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
+            <ChevronRight className="w-5 h-5" aria-hidden="true" />
           </button>
-        </div>
-      </div>
-    </section>
+        </>
+      )}
+    </div>
   );
 }

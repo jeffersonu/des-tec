@@ -211,22 +211,22 @@ export default function SobreMi({ config }: SobreMiProps) {
             </div>
           </motion.div>
         </div>
-
-        {/* NOSOTROS / SOBRE MI IMAGE CAROUSEL (15s) */}
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="mt-16 w-full max-w-7xl mx-auto"
-        >
-          <PageHeroCarousel
-            slides={getSobreMiSlides(scrollToContact)}
-            autoPlayInterval={5000}
-          />
-        </motion.div>
-
       </div>
+
+      {/* CARRUSEL PANORÁMICO 100% ANCHO COMPLETO (SIN FRANJAS LATERALES) */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-8%' }}
+        transition={{ duration: 0.6 }}
+        className="mt-16 w-full"
+      >
+        <PageHeroCarousel
+          variant="banner"
+          slides={getSobreMiSlides(scrollToContact)}
+          autoPlayInterval={6000}
+        />
+      </motion.div>
     </section>
   );
 }

@@ -22,11 +22,18 @@ export interface PortfolioProject {
   description: string;
   mockupUrl?: string;
   featuredImage?: string;
+  brandLogo?: string;
   clientIndustry?: string;
+  statusLabel?: string;
+  isFlagship?: boolean;
+  accentTheme?: 'gold' | 'violet' | 'emerald' | 'sky' | 'amber';
   metrics?: string[];
+  problem?: string;
+  solution?: string;
+  impact?: string;
   routeCategory?: ('web' | 'automation' | 'crm')[];
-  // Properties for local source code integration & browser modal visor
-  liveAppType?: 'calculator' | 'kanban' | 'visualizer' | 'cargoflow' | 'remodelacionesya' | 'crm-whatsapp' | 'restaurant' | 'pending';
+  // Propiedades para la integración de demos interactivas en el visor modal
+  liveAppType?: 'nexph' | 'calculator' | 'kanban' | 'visualizer' | 'cargoflow' | 'remodelacionesya' | 'crm-whatsapp' | 'restaurant' | 'pending';
   isIntegrated?: boolean;
   sourcePath?: string;
   demoId?: string;

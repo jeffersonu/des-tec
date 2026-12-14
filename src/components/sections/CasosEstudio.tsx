@@ -146,9 +146,9 @@ export default function CasosEstudio({ casos }: CasosEstudioProps) {
                   </div>
                 </div>
 
-                <div className="mt-8 pt-4 border-t border-gray-100 flex items-center justify-between text-[11px] font-sans text-gray-400">
-                  <span>Código de Producción</span>
-                  <span className="font-mono text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded">100% Real</span>
+                <div className="mt-8 pt-4 border-t border-gray-100 flex items-center justify-between text-xs font-sans text-slate-500">
+                  <span>Arquitectura Des-Tec</span>
+                  <span className="font-mono text-[11px] text-slate-600">Caso documentado</span>
                 </div>
               </motion.div>
             );
